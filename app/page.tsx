@@ -15,7 +15,10 @@ import WorkList, { type Work } from "./_components/hanpf/WorkList";
 const introWords = ["안녕하세요", "Hello", "Bonjour", "Hola", "こんにちは", "안녕하세요"];
 
 const name = "Shin Hae Na";
-const photo = "/hanpf/profile.jpg";
+const photo = "/hanpf/profile.jpg"; // 아래 "Let's work together" 옆 동그라미 사진
+// 첫 화면 가운데 아치 이미지 : Samsung Product Finder 메인 그래픽 (PDF 2쪽)
+const heroImage = "/hanpf/hero-samsung-finder.jpg";
+const heroImageAlt = "Samsung Product Finder UI 개선 프로젝트 메인 그래픽";
 const location = ["Based in", "Seoul · Gyeonggi"];
 const role = ["UI/UX Designer", "& Web Platform"];
 
@@ -166,12 +169,12 @@ export default function Home() {
       <section className="hp-hero relative h-[680px] overflow-hidden bg-hero md:h-[900px]">
         <div className="hp-hero__photo absolute bottom-0 left-1/2 h-[calc(100%-110px)] w-[min(640px,80vw)] -translate-x-1/2 overflow-hidden rounded-t-[320px] bg-foreground">
           <Image
-            src={photo}
-            alt={`${name} 프로필 사진`}
+            src={heroImage}
+            alt={heroImageAlt}
             fill
             priority
             sizes="(min-width: 800px) 640px, 80vw"
-            className="object-cover object-top opacity-90 grayscale"
+            className="object-cover"
           />
         </div>
 
