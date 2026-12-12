@@ -143,13 +143,9 @@ const faqs = [
   },
 ];
 
-// 연락처 : 프로필에 이메일·전화가 없어서 비워 둔 칸이에요. 꼭 내 정보로 바꿔 주세요.
-const email = "[ your@email.com ]";
-const phone = "[ 010 0000 0000 ]";
-const socials = [
-  { label: "[ Instagram ]", href: "#" },
-  { label: "[ LinkedIn ]", href: "#" },
-];
+// 연락처 : 누르면 메일 쓰기·전화 걸기로 바로 연결돼요.
+const email = "lucete55@gmail.com";
+const phone = "010 4300 6802";
 
 /* ───────── 화면 ───────── */
 
@@ -375,16 +371,6 @@ export default function Home() {
               <span className="text-[14px]">
                 <LocalClock />
               </span>
-            </div>
-            <div className="flex flex-col gap-2">
-              <small className="text-[11px]">SOCIALS</small>
-              <div className="flex gap-5 text-[14px]">
-                {socials.map((s) => (
-                  <a key={s.label} href={s.href} className="hover:underline">
-                    {s.label}
-                  </a>
-                ))}
-              </div>
             </div>
           </div>
         </div>
