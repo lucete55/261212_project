@@ -1,0 +1,101 @@
+<!--
+  02 · hp-hero (첫 화면 : 배경, 아치 사진, 흘러가는 이름)
+  ─────────────────────────────────────────
+  이미지는 아임웹에 올린 주소로 이미 넣어 뒀어요.
+    1번 hero-bg.jpg     https://cdn.imweb.me/thumbnail/20261212/b3bec5ee200c5.jpg  아치 뒤 배경 (흐림 3px · 투명도 80%)
+    2번 hero-photo.jpg  https://cdn.imweb.me/thumbnail/20261212/da558ddc4150d.jpg  가운데 아치 사진 (투명도 81%)
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* ── 기본 (이 위젯 혼자서도 보이도록 넣은 공통 스타일) ── */
+  .hp-sec, .hp-sec * { box-sizing: border-box; margin: 0; padding: 0; }
+  .hp-sec {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: #1c1d20; background: #f5f5f5;
+    line-height: normal; word-break: keep-all; -webkit-font-smoothing: antialiased; width: 100%;
+  }
+  .hp-sec ul { list-style: none; }
+  .hp-sec a { color: inherit; text-decoration: none; }
+  .hp-sec img { display: block; max-width: none; }
+  .hp-sec h1, .hp-sec h2, .hp-sec h3 { font-size: inherit; font-weight: inherit; }
+  .hp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+
+  /* ── 이 섹션 스타일 ── */
+  .hp-hero { position: relative; height: 680px; overflow: hidden; background: #26272b; }
+  .hp-hero__bg { position: absolute; inset: 0; opacity: 0.8; filter: blur(3px); }
+  .hp-hero__bg img { width: 100%; height: 100%; object-fit: cover; }
+
+  .hp-hero__photo {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: min(640px, 80vw); height: calc(100% - 110px);
+    overflow: hidden; border-radius: 320px 320px 0 0; background: #1c1d20;
+  }
+  .hp-hero__photo img { width: 100%; height: 100%; object-fit: cover; opacity: 0.81; }
+
+  .hp-hero__loc {
+    position: absolute; left: 0; top: 200px;
+    display: flex; align-items: center; gap: 24px;
+    padding: 22px 22px 22px 20px; border-radius: 0 999px 999px 0;
+    background: #1c1d20; color: #f5f5f5;
+    font-size: 17px; line-height: 1.3;
+  }
+  .hp-hero__globe {
+    display: flex; align-items: center; justify-content: center;
+    width: 52px; height: 52px; border-radius: 50%;
+    background: #9a9a9a; font-size: 22px;
+  }
+  .hp-hero__globe span { display: inline-block; animation: hp-spin 8s linear infinite; }
+
+  .hp-hero__role {
+    position: absolute; right: 20px; top: 120px; text-align: right;
+    font-size: 20px; line-height: 1.3; color: #f5f5f5;
+  }
+
+  .hp-hero__name { position: absolute; left: 0; bottom: 30px; overflow: hidden; }
+  .hp-marquee__track {
+    display: flex; width: max-content; white-space: nowrap;
+    font-size: 120px; font-weight: 600; line-height: 1; letter-spacing: -0.04em;
+    color: #f5f5f5; animation: hp-marquee 18s linear infinite;
+  }
+  .hp-marquee__track span { padding-right: 0.25em; }
+
+  @keyframes hp-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes hp-spin { to { transform: rotate(360deg); } }
+
+  @media (min-width: 768px) {
+    .hp-hero { height: 900px; }
+    .hp-hero__loc { top: 330px; padding-left: 80px; }
+    .hp-hero__role { left: 76.4%; right: auto; top: 330px; text-align: left; font-size: 30px; }
+    .hp-hero__name { bottom: auto; top: 546px; }
+    .hp-marquee__track { font-size: 260px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hp-marquee__track, .hp-hero__globe span { animation: none; }
+  }
+</style>
+
+<section class="hp-sec hp-hero">
+  <div class="hp-hero__bg" aria-hidden="true">
+    <img src="https://cdn.imweb.me/thumbnail/20261212/b3bec5ee200c5.jpg" alt="">
+  </div>
+
+  <div class="hp-hero__photo">
+    <img src="https://cdn.imweb.me/thumbnail/20261212/da558ddc4150d.jpg" alt="휴대폰 화면을 보며 디자인을 고민하는 모습">
+  </div>
+
+  <div class="hp-hero__loc">
+    <p>Based in<br>Seoul · Gyeonggi</p>
+    <span class="hp-hero__globe"><span>✳</span></span>
+  </div>
+
+  <p class="hp-hero__role">UI/UX Designer<br>&amp; Web Platform</p>
+
+  <h1 class="hp-hero__name">
+    <span class="hp-sr">Shin Hae Na</span>
+    <span class="hp-marquee__track" aria-hidden="true">
+      <span>Shin Hae Na —</span>
+      <span>Shin Hae Na —</span>
+    </span>
+  </h1>
+</section>

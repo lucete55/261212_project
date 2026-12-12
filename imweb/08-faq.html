@@ -1,0 +1,83 @@
+<!--
+  08 · hp-faq (자주 묻는 질문 : 누르면 열리고 닫혀요)
+  ─────────────────────────────────────────
+  이미지 없음. 질문을 더 넣으려면 <details> 한 덩어리를 복사해서 붙여 넣어요.
+  처음부터 열려 있게 하려면 <details> 에 open 을 붙여요.
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* ── 기본 (이 위젯 혼자서도 보이도록 넣은 공통 스타일) ── */
+  .hp-sec, .hp-sec * { box-sizing: border-box; margin: 0; padding: 0; }
+  .hp-sec {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: #1c1d20; background: #f5f5f5;
+    line-height: normal; word-break: keep-all; -webkit-font-smoothing: antialiased; width: 100%;
+  }
+  .hp-sec ul { list-style: none; }
+  .hp-sec a { color: inherit; text-decoration: none; }
+  .hp-sec img { display: block; max-width: none; }
+  .hp-sec h1, .hp-sec h2, .hp-sec h3 { font-size: inherit; font-weight: inherit; }
+  .hp-wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 768px) { .hp-wrap { padding: 0 80px; } }
+  .hp-label { font-size: 13px; font-weight: 600; color: #7a7a7a; }
+  .hp-sec .hp-title { font-size: 44px; font-weight: 600; letter-spacing: -0.04em; }
+  @media (min-width: 768px) { .hp-sec .hp-title { font-size: 80px; } }
+
+  /* ── 이 섹션 스타일 ── */
+  .hp-faq-section { padding-bottom: 96px; }
+  .hp-faq-section .hp-title { margin-top: 12px; }
+  .hp-faq { max-width: 1240px; margin-top: 68px; }
+  .hp-faq__item { border-top: 1px solid rgba(28, 29, 32, 0.15); }
+  .hp-faq__item summary {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 24px;
+    padding: 28px 0; cursor: pointer; list-style: none;
+  }
+  .hp-faq__item summary::-webkit-details-marker { display: none; }
+  .hp-faq__q { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; }
+  .hp-faq__icon { font-size: 30px; transition: transform 0.3s; }
+  .hp-faq__item[open] .hp-faq__icon { transform: rotate(45deg); }
+  .hp-faq__a { max-width: 760px; padding-bottom: 28px; font-size: 16px; line-height: 1.75; color: #7a7a7a; }
+
+  @media (min-width: 768px) {
+    .hp-faq-section { padding-bottom: 160px; }
+    .hp-faq__q { font-size: 24px; }
+  }
+</style>
+
+<section class="hp-sec hp-faq-section">
+  <div class="hp-wrap">
+    <p class="hp-label">FAQ</p>
+    <h2 class="hp-title">자주 묻는 질문</h2>
+    <div class="hp-faq">
+      <details class="hp-faq__item" open>
+        <summary>
+          <span class="hp-faq__q">어떤 일을 함께할 수 있나요?</span>
+          <span class="hp-faq__icon" aria-hidden="true">+</span>
+        </summary>
+        <p class="hp-faq__a">UI/UX 디자인, 웹·모바일 UI 디자인, 플랫폼 구축·운영 디자인을 맡을 수 있어요. 신규 구축부터 리뉴얼, 운영 화면 수정과 개선까지 함께합니다.</p>
+      </details>
+      <details class="hp-faq__item">
+        <summary>
+          <span class="hp-faq__q">언제부터 함께할 수 있나요?</span>
+          <span class="hp-faq__icon" aria-hidden="true">+</span>
+        </summary>
+        <p class="hp-faq__a">즉시 투입이 가능하고, 일정은 협의할 수 있어요. 서울·경기 지역 출근이 가능합니다.</p>
+      </details>
+      <details class="hp-faq__item">
+        <summary>
+          <span class="hp-faq__q">어떤 도구로 작업하나요?</span>
+          <span class="hp-faq__icon" aria-hidden="true">+</span>
+        </summary>
+        <p class="hp-faq__a">Figma와 Adobe XD로 컴포넌트 기반 UI와 반응형 화면을 설계하고, Photoshop·Illustrator로 배너·썸네일·아이콘을 만들어요. HTML/CSS 구조를 이해하고 있어 퍼블리셔와 원활하게 협업합니다.</p>
+      </details>
+      <details class="hp-faq__item">
+        <summary>
+          <span class="hp-faq__q">보유한 자격증이 있나요?</span>
+          <span class="hp-faq__icon" aria-hidden="true">+</span>
+        </summary>
+        <p class="hp-faq__a">컴퓨터그래픽스운용기능사(2019), GTQ 포토샵 1급(2018), 컬러리스트산업기사(2017), 실기교사 디자인 교원자격증(2012)을 보유하고 있어요.</p>
+      </details>
+    </div>
+  </div>
+</section>

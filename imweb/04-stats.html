@@ -1,0 +1,80 @@
+<!--
+  04 · hp-stats (숫자 요약 : 화면에 보이면 0부터 숫자가 올라가요)
+  ─────────────────────────────────────────
+  숫자는 data-count(목표 숫자)와 data-suffix(뒤에 붙는 글자)로 바꿔요.
+  이미지 없음.
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* ── 기본 (이 위젯 혼자서도 보이도록 넣은 공통 스타일) ── */
+  .hp-sec, .hp-sec * { box-sizing: border-box; margin: 0; padding: 0; }
+  .hp-sec {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: #1c1d20; background: #f5f5f5;
+    line-height: normal; word-break: keep-all; -webkit-font-smoothing: antialiased; width: 100%;
+  }
+  .hp-sec ul { list-style: none; }
+  .hp-sec a { color: inherit; text-decoration: none; }
+  .hp-sec img { display: block; max-width: none; }
+  .hp-sec h1, .hp-sec h2, .hp-sec h3 { font-size: inherit; font-weight: inherit; }
+  .hp-wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 768px) { .hp-wrap { padding: 0 80px; } }
+
+  /* ── 이 섹션 스타일 ── */
+  .hp-stats { display: grid; grid-template-columns: 1fr; }
+  .hp-stats__item {
+    display: flex; flex-direction: column; gap: 12px;
+    height: 200px; padding-top: 40px; border-top: 1px solid rgba(28, 29, 32, 0.15);
+    font-weight: 600;
+  }
+  .hp-stats__num { font-size: 80px; line-height: 1; letter-spacing: -0.05em; }
+  .hp-stats__label { font-size: 13px; color: #7a7a7a; }
+
+  @media (min-width: 640px) { .hp-stats { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 768px) { .hp-stats__num { font-size: 110px; } }
+</style>
+
+<section class="hp-sec">
+  <div class="hp-wrap">
+    <ul class="hp-stats">
+      <li class="hp-stats__item">
+        <span class="hp-stats__num" data-count="9" data-suffix="+">9+</span>
+        <span class="hp-stats__label">Years of experience</span>
+      </li>
+      <li class="hp-stats__item">
+        <span class="hp-stats__num" data-count="20" data-suffix="+">20+</span>
+        <span class="hp-stats__label">Projects</span>
+      </li>
+      <li class="hp-stats__item">
+        <span class="hp-stats__num" data-count="4" data-suffix="">4</span>
+        <span class="hp-stats__label">Certifications</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  (function () {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!("IntersectionObserver" in window)) return;
+    document.querySelectorAll(".hp-stats__num[data-count]").forEach(function (el) {
+      var target = Number(el.getAttribute("data-count"));
+      var suffix = el.getAttribute("data-suffix") || "";
+      var io = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect();
+        var start = performance.now();
+        function tick(now) {
+          var t = Math.min((now - start) / 1200, 1);
+          var eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = Math.round(eased * target) + suffix;
+          if (t < 1) requestAnimationFrame(tick);
+        }
+        el.textContent = "0" + suffix;
+        requestAnimationFrame(tick);
+      }, { threshold: 0.4 });
+      io.observe(el);
+    });
+  })();
+</script>

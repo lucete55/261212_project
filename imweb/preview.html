@@ -1,0 +1,894 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>아임웹 섹션 미리보기</title><style>body{margin:0}</style></head><body>
+<!-- ===== 01-intro.html ===== -->
+<!--
+  01 · hp-intro (처음 들어오면 인사말이 바뀌다가 위로 사라지는 화면)
+  ─────────────────────────────────────────
+  화면 전체를 덮었다가 사라지는 효과라 페이지 맨 위 위젯에 넣어요.
+  인사말을 바꾸려면 아래 script 안의 words 목록을 고치면 돼요.
+  이미지 없음. 인사말 앞의 흰 점은 이미지 대신 코드(.hp-intro__dot)로 그려요.
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* ── 기본 (이 위젯 혼자서도 보이도록 넣은 공통 스타일) ── */
+  .hp-sec, .hp-sec * { box-sizing: border-box; margin: 0; padding: 0; }
+  .hp-sec {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: #1c1d20; background: #f5f5f5;
+    line-height: normal; word-break: keep-all; -webkit-font-smoothing: antialiased; width: 100%;
+  }
+  .hp-sec ul { list-style: none; }
+  .hp-sec a { color: inherit; text-decoration: none; }
+  .hp-sec img { display: block; max-width: none; }
+  .hp-sec h1, .hp-sec h2, .hp-sec h3 { font-size: inherit; font-weight: inherit; }
+
+  /* ── 이 섹션 스타일 ── */
+  .hp-intro {
+    position: fixed; inset: 0; z-index: 9999;
+    display: flex; align-items: center; justify-content: center;
+    background: #1c1d20;
+    transition: transform 0.7s cubic-bezier(0.76, 0, 0.24, 1);
+  }
+  .hp-intro.is-leaving { transform: translateY(-100%); }
+  .hp-intro p {
+    display: flex; align-items: center; gap: 16px;
+    font-size: 40px; font-weight: 600; color: #f5f5f5;
+  }
+  .hp-intro__dot { display: block; width: 10px; height: 10px; flex-shrink: 0; border-radius: 50%; background: #ffffff; }
+  @media (min-width: 768px) { .hp-intro p { font-size: 56px; } }
+</style>
+
+<div class="hp-sec hp-intro" aria-hidden="true">
+  <p>
+    <span class="hp-intro__dot"></span>
+    <span class="hp-intro__word">안녕하세요</span>
+  </p>
+</div>
+
+<script>
+  (function () {
+    var words = ["안녕하세요", "Hello", "Bonjour", "Hola", "こんにちは", "안녕하세요"];
+    var intro = document.querySelector(".hp-intro");
+    if (!intro) return;
+    var word = intro.querySelector(".hp-intro__word");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.documentElement.style.overflow = "hidden";
+
+    var i = 0;
+    function next() {
+      i += 1;
+      if (i < words.length) {
+        word.textContent = words[i];
+        setTimeout(next, reduce ? 400 : 180);
+        return;
+      }
+      intro.classList.add("is-leaving");
+      document.documentElement.style.overflow = "";
+      setTimeout(function () { intro.style.display = "none"; }, 800);
+    }
+    setTimeout(next, reduce ? 400 : 900);
+  })();
+</script>
+<!-- ===== 02-hero.html ===== -->
+<!--
+  02 · hp-hero (첫 화면 : 배경, 아치 사진, 흘러가는 이름)
+  ─────────────────────────────────────────
+  이미지는 아임웹에 올린 주소로 이미 넣어 뒀어요.
+    1번 hero-bg.jpg     https://cdn.imweb.me/thumbnail/20261212/b3bec5ee200c5.jpg  아치 뒤 배경 (흐림 3px · 투명도 80%)
+    2번 hero-photo.jpg  https://cdn.imweb.me/thumbnail/20261212/da558ddc4150d.jpg  가운데 아치 사진 (투명도 81%)
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* ── 기본 (이 위젯 혼자서도 보이도록 넣은 공통 스타일) ── */
+  .hp-sec, .hp-sec * { box-sizing: border-box; margin: 0; padding: 0; }
+  .hp-sec {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: #1c1d20; background: #f5f5f5;
+    line-height: normal; word-break: keep-all; -webkit-font-smoothing: antialiased; width: 100%;
+  }
+  .hp-sec ul { list-style: none; }
+  .hp-sec a { color: inherit; text-decoration: none; }
+  .hp-sec img { display: block; max-width: none; }
+  .hp-sec h1, .hp-sec h2, .hp-sec h3 { font-size: inherit; font-weight: inherit; }
+  .hp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+
+  /* ── 이 섹션 스타일 ── */
+  .hp-hero { position: relative; height: 680px; overflow: hidden; background: #26272b; }
+  .hp-hero__bg { position: absolute; inset: 0; opacity: 0.8; filter: blur(3px); }
+  .hp-hero__bg img { width: 100%; height: 100%; object-fit: cover; }
+
+  .hp-hero__photo {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: min(640px, 80vw); height: calc(100% - 110px);
+    overflow: hidden; border-radius: 320px 320px 0 0; background: #1c1d20;
+  }
+  .hp-hero__photo img { width: 100%; height: 100%; object-fit: cover; opacity: 0.81; }
+
+  .hp-hero__loc {
+    position: absolute; left: 0; top: 200px;
+    display: flex; align-items: center; gap: 24px;
+    padding: 22px 22px 22px 20px; border-radius: 0 999px 999px 0;
+    background: #1c1d20; color: #f5f5f5;
+    font-size: 17px; line-height: 1.3;
+  }
+  .hp-hero__globe {
+    display: flex; align-items: center; justify-content: center;
+    width: 52px; height: 52px; border-radius: 50%;
+    background: #9a9a9a; font-size: 22px;
+  }
+  .hp-hero__globe span { display: inline-block; animation: hp-spin 8s linear infinite; }
+
+  .hp-hero__role {
+    position: absolute; right: 20px; top: 120px; text-align: right;
+    font-size: 20px; line-height: 1.3; color: #f5f5f5;
+  }
+
+  .hp-hero__name { position: absolute; left: 0; bottom: 30px; overflow: hidden; }
+  .hp-marquee__track {
+    display: flex; width: max-content; white-space: nowrap;
+    font-size: 120px; font-weight: 600; line-height: 1; letter-spacing: -0.04em;
+    color: #f5f5f5; animation: hp-marquee 18s linear infinite;
+  }
+  .hp-marquee__track span { padding-right: 0.25em; }
+
+  @keyframes hp-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes hp-spin { to { transform: rotate(360deg); } }
+
+  @media (min-width: 768px) {
+    .hp-hero { height: 900px; }
+    .hp-hero__loc { top: 330px; padding-left: 80px; }
+    .hp-hero__role { left: 76.4%; right: auto; top: 330px; text-align: left; font-size: 30px; }
+    .hp-hero__name { bottom: auto; top: 546px; }
+    .hp-marquee__track { font-size: 260px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hp-marquee__track, .hp-hero__globe span { animation: none; }
+  }
+</style>
+
+<section class="hp-sec hp-hero">
+  <div class="hp-hero__bg" aria-hidden="true">
+    <img src="https://cdn.imweb.me/thumbnail/20261212/b3bec5ee200c5.jpg" alt="">
+  </div>
+
+  <div class="hp-hero__photo">
+    <img src="https://cdn.imweb.me/thumbnail/20261212/da558ddc4150d.jpg" alt="휴대폰 화면을 보며 디자인을 고민하는 모습">
+  </div>
+
+  <div class="hp-hero__loc">
+    <p>Based in<br>Seoul · Gyeonggi</p>
+    <span class="hp-hero__globe"><span>✳</span></span>
+  </div>
+
+  <p class="hp-hero__role">UI/UX Designer<br>&amp; Web Platform</p>
+
+  <h1 class="hp-hero__name">
+    <span class="hp-sr">Shin Hae Na</span>
+    <span class="hp-marquee__track" aria-hidden="true">
+      <span>Shin Hae Na —</span>
+      <span>Shin Hae Na —</span>
+    </span>
+  </h1>
+</section>
+<!-- ===== 03-about.html ===== -->
+<!--
+  03 · hp-about (소개 문구와 About me 자석 버튼)
+  ─────────────────────────────────────────
+  이미지 없음. About me 버튼을 누르면 07 경력 섹션(#hp-career)으로 이동해요.
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* ── 기본 (이 위젯 혼자서도 보이도록 넣은 공통 스타일) ── */
+  .hp-sec, .hp-sec * { box-sizing: border-box; margin: 0; padding: 0; }
+  .hp-sec {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: #1c1d20; background: #f5f5f5;
+    line-height: normal; word-break: keep-all; -webkit-font-smoothing: antialiased; width: 100%;
+  }
+  .hp-sec ul { list-style: none; }
+  .hp-sec a { color: inherit; text-decoration: none; }
+  .hp-sec img { display: block; max-width: none; }
+  .hp-sec h1, .hp-sec h2, .hp-sec h3 { font-size: inherit; font-weight: inherit; }
+  .hp-wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 768px) { .hp-wrap { padding: 0 80px; } }
+  /* 자석 버튼 : 마우스를 대면 살짝 따라와요 */
+  .hp-sec .hp-magnet {
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    width: 140px; height: 140px; border-radius: 50%;
+    font-size: 15px; font-weight: 600; color: #f5f5f5;
+    transition: transform 0.3s ease-out;
+  }
+  .hp-magnet--dark { background: #1c1d20; }
+  .hp-magnet--accent { background: #5a5a5a; }
+  @media (min-width: 768px) { .hp-sec .hp-magnet { width: 180px; height: 180px; } }
+
+  /* ── 이 섹션 스타일 ── */
+  .hp-about { padding: 96px 0; }
+  .hp-about__inner { display: flex; flex-direction: column; gap: 48px; }
+  .hp-about__big { font-size: 30px; font-weight: 500; line-height: 1.35; letter-spacing: -0.02em; }
+  .hp-about__side { display: flex; flex-direction: column; gap: 40px; }
+  .hp-about__side p { font-size: 16px; line-height: 1.75; color: #7a7a7a; }
+
+  @media (min-width: 768px) {
+    .hp-about { padding: 160px 0; }
+    .hp-about__big { font-size: 44px; }
+  }
+  @media (min-width: 1024px) {
+    .hp-about__inner { flex-direction: row; gap: 96px; }
+    .hp-about__big { width: 760px; flex-shrink: 0; }
+    .hp-about__side { width: 420px; }
+  }
+</style>
+
+<section class="hp-sec hp-about">
+  <div class="hp-wrap">
+    <div class="hp-about__inner">
+      <p class="hp-about__big">
+        문제의 맥락을 빠르게 읽는 눈을 바탕으로 기획과 사용성의 균형을 화면으로 풀어내는 UI·UX 디자이너 신해나 입니다:)
+      </p>
+      <div class="hp-about__side">
+        <p>
+          보기 좋은 디자인만큼 쓰기 좋은 디자인을 중요하게 생각하며, 서비스를 이용하는 순간부터 운영하는 과정까지 함께 고민하여 디자인합니다.
+        </p>
+        <a class="hp-magnet hp-magnet--dark" href="#hp-career">About me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // 자석 버튼 : .hp-magnet 이 마우스를 따라와요. (여러 위젯에 있어도 한 번만 동작)
+  (function () {
+    if (window.__hpMagnet) return;
+    window.__hpMagnet = true;
+    document.addEventListener("mousemove", function (e) {
+      var el = e.target.closest && e.target.closest(".hp-magnet");
+      document.querySelectorAll(".hp-magnet.is-pulled").forEach(function (m) {
+        if (m !== el) { m.style.transform = ""; m.classList.remove("is-pulled"); }
+      });
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      var x = e.clientX - (r.left + r.width / 2);
+      var y = e.clientY - (r.top + r.height / 2);
+      el.style.transform = "translate(" + x * 0.3 + "px," + y * 0.3 + "px)";
+      el.classList.add("is-pulled");
+    });
+  })();
+</script>
+<!-- ===== 04-stats.html ===== -->
+<!--
+  04 · hp-stats (숫자 요약 : 화면에 보이면 0부터 숫자가 올라가요)
+  ─────────────────────────────────────────
+  숫자는 data-count(목표 숫자)와 data-suffix(뒤에 붙는 글자)로 바꿔요.
+  이미지 없음.
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* ── 기본 (이 위젯 혼자서도 보이도록 넣은 공통 스타일) ── */
+  .hp-sec, .hp-sec * { box-sizing: border-box; margin: 0; padding: 0; }
+  .hp-sec {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: #1c1d20; background: #f5f5f5;
+    line-height: normal; word-break: keep-all; -webkit-font-smoothing: antialiased; width: 100%;
+  }
+  .hp-sec ul { list-style: none; }
+  .hp-sec a { color: inherit; text-decoration: none; }
+  .hp-sec img { display: block; max-width: none; }
+  .hp-sec h1, .hp-sec h2, .hp-sec h3 { font-size: inherit; font-weight: inherit; }
+  .hp-wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 768px) { .hp-wrap { padding: 0 80px; } }
+
+  /* ── 이 섹션 스타일 ── */
+  .hp-stats { display: grid; grid-template-columns: 1fr; }
+  .hp-stats__item {
+    display: flex; flex-direction: column; gap: 12px;
+    height: 200px; padding-top: 40px; border-top: 1px solid rgba(28, 29, 32, 0.15);
+    font-weight: 600;
+  }
+  .hp-stats__num { font-size: 80px; line-height: 1; letter-spacing: -0.05em; }
+  .hp-stats__label { font-size: 13px; color: #7a7a7a; }
+
+  @media (min-width: 640px) { .hp-stats { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 768px) { .hp-stats__num { font-size: 110px; } }
+</style>
+
+<section class="hp-sec">
+  <div class="hp-wrap">
+    <ul class="hp-stats">
+      <li class="hp-stats__item">
+        <span class="hp-stats__num" data-count="9" data-suffix="+">9+</span>
+        <span class="hp-stats__label">Years of experience</span>
+      </li>
+      <li class="hp-stats__item">
+        <span class="hp-stats__num" data-count="20" data-suffix="+">20+</span>
+        <span class="hp-stats__label">Projects</span>
+      </li>
+      <li class="hp-stats__item">
+        <span class="hp-stats__num" data-count="4" data-suffix="">4</span>
+        <span class="hp-stats__label">Certifications</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  (function () {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!("IntersectionObserver" in window)) return;
+    document.querySelectorAll(".hp-stats__num[data-count]").forEach(function (el) {
+      var target = Number(el.getAttribute("data-count"));
+      var suffix = el.getAttribute("data-suffix") || "";
+      var io = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect();
+        var start = performance.now();
+        function tick(now) {
+          var t = Math.min((now - start) / 1200, 1);
+          var eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = Math.round(eased * target) + suffix;
+          if (t < 1) requestAnimationFrame(tick);
+        }
+        el.textContent = "0" + suffix;
+        requestAnimationFrame(tick);
+      }, { threshold: 0.4 });
+      io.observe(el);
+    });
+  })();
+</script>
+<!-- ===== 05-why.html ===== -->
+<!--
+  05 · hp-why (Why me 카드 4개 : 마우스를 올리면 검게 뒤집혀요)
+  ─────────────────────────────────────────
+  이미지 없음.
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* ── 기본 (이 위젯 혼자서도 보이도록 넣은 공통 스타일) ── */
+  .hp-sec, .hp-sec * { box-sizing: border-box; margin: 0; padding: 0; }
+  .hp-sec {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: #1c1d20; background: #f5f5f5;
+    line-height: normal; word-break: keep-all; -webkit-font-smoothing: antialiased; width: 100%;
+  }
+  .hp-sec ul { list-style: none; }
+  .hp-sec a { color: inherit; text-decoration: none; }
+  .hp-sec img { display: block; max-width: none; }
+  .hp-sec h1, .hp-sec h2, .hp-sec h3 { font-size: inherit; font-weight: inherit; }
+  .hp-wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 768px) { .hp-wrap { padding: 0 80px; } }
+  .hp-label { font-size: 13px; font-weight: 600; color: #7a7a7a; }
+  .hp-sec .hp-title { font-size: 44px; font-weight: 600; letter-spacing: -0.04em; }
+  @media (min-width: 768px) { .hp-sec .hp-title { font-size: 80px; } }
+
+  /* ── 이 섹션 스타일 ── */
+  .hp-why-section { padding: 96px 0; }
+  .hp-why-section .hp-title { margin-top: 12px; }
+  .hp-why { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 68px; }
+  .hp-why__item {
+    display: flex; flex-direction: column; gap: 10px;
+    min-height: 260px; padding: 28px; border-radius: 16px;
+    background: #ffffff;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  .hp-why__num { font-size: 13px; font-weight: 600; color: #7a7a7a; transition: color 0.3s; }
+  .hp-why__item h3 { margin-top: auto; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+  .hp-why__item p { font-size: 15px; line-height: 1.6; }
+  .hp-why__item:hover { background: #1c1d20; color: #f5f5f5; }
+  .hp-why__item:hover .hp-why__num { color: rgba(245, 245, 245, 0.6); }
+
+  @media (min-width: 640px) { .hp-why { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 768px) { .hp-why-section { padding: 160px 0; } }
+  @media (min-width: 1024px) { .hp-why { grid-template-columns: repeat(4, 1fr); } }
+</style>
+
+<section class="hp-sec hp-why-section">
+  <div class="hp-wrap">
+    <p class="hp-label">Why me?</p>
+    <h2 class="hp-title">제가 기여할 수 있는 것</h2>
+    <ul class="hp-why">
+      <li class="hp-why__item">
+        <span class="hp-why__num">01</span>
+        <h3>대형 플랫폼 운영</h3>
+        <p>삼성닷컴 플랫폼 운영으로 운영 페이지, 콘텐츠 화면, 개선 요청에 빠르게 대응해 왔습니다.</p>
+      </li>
+      <li class="hp-why__item">
+        <span class="hp-why__num">02</span>
+        <h3>구축·리뉴얼 실무</h3>
+        <p>삼성닷컴 리뉴얼, SK브로드밴드, 교육청·공공 플랫폼 등 다양한 웹 구축과 리뉴얼을 수행했습니다.</p>
+      </li>
+      <li class="hp-why__item">
+        <span class="hp-why__num">03</span>
+        <h3>컴포넌트 기반 UI</h3>
+        <p>Figma와 Adobe XD로 웹·모바일 화면을 설계하고, 기존 컴포넌트와 가이드에 맞춰 운영합니다.</p>
+      </li>
+      <li class="hp-why__item">
+        <span class="hp-why__num">04</span>
+        <h3>협업과 운영 대응력</h3>
+        <p>기획자, 퍼블리셔, 클라이언트와 소통하며 구현 가능성과 사용자 경험을 함께 고려합니다.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+<!-- ===== 06-work.html ===== -->
+<!--
+  06 · hp-work (작업물 목록 : 줄에 마우스를 올리면 미리보기 이미지가 커서를 따라와요)
+  ─────────────────────────────────────────
+  각 줄의 data-img 에 아임웹에 올린 이미지 주소를 이미 넣어 뒀어요.
+    4번 삼성닷컴       https://cdn.imweb.me/thumbnail/20261212/d55c680535100.jpg
+    3번 마스턴투자운용 https://cdn.imweb.me/thumbnail/20261212/208ca8823d2ea.jpg
+    5번 신세계건설     https://cdn.imweb.me/thumbnail/20261212/f456c2e38767b.jpg
+    7번 춘천교육대학교 https://cdn.imweb.me/thumbnail/20261212/f87dc614c54a2.jpg
+    8번 경산시 GIS MAP https://cdn.imweb.me/thumbnail/20261212/5981290ef5e0a.jpg
+  상세 페이지가 생기면 href="#" 을 그 페이지 주소로 바꾸면 돼요.
+  미리보기는 마우스가 있는 PC 화면(가로 768px 이상)에서만 보여요.
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* ── 기본 (이 위젯 혼자서도 보이도록 넣은 공통 스타일) ── */
+  .hp-sec, .hp-sec * { box-sizing: border-box; margin: 0; padding: 0; }
+  .hp-sec {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: #1c1d20; background: #f5f5f5;
+    line-height: normal; word-break: keep-all; -webkit-font-smoothing: antialiased; width: 100%;
+  }
+  .hp-sec ul { list-style: none; }
+  .hp-sec a { color: inherit; text-decoration: none; }
+  .hp-sec img { display: block; max-width: none; }
+  .hp-sec h1, .hp-sec h2, .hp-sec h3 { font-size: inherit; font-weight: inherit; }
+  .hp-wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 768px) { .hp-wrap { padding: 0 80px; } }
+  .hp-label { font-size: 13px; font-weight: 600; color: #7a7a7a; }
+
+  /* ── 이 섹션 스타일 ── */
+  .hp-work { display: flex; flex-direction: column; gap: 32px; padding-bottom: 96px; }
+  .hp-work__list { position: relative; }
+  .hp-work__row {
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 32px 8px; border-top: 1px solid rgba(28, 29, 32, 0.15);
+  }
+  .hp-work__title { font-size: 40px; font-weight: 500; letter-spacing: -0.04em; }
+  .hp-work__meta { font-size: 15px; color: #7a7a7a; }
+  .hp-preview {
+    display: none; position: absolute; left: 0; top: 0;
+    width: 340px; height: 255px; border-radius: 8px; overflow: hidden;
+    background: #bdbdbd center / cover no-repeat;
+    pointer-events: none; opacity: 0; scale: 0.75;
+    transition: opacity 0.3s, scale 0.3s;
+  }
+  .hp-preview.is-active { opacity: 1; scale: 1; }
+
+  @media (min-width: 768px) {
+    .hp-work { padding-bottom: 160px; }
+    .hp-work__row { flex-direction: row; align-items: center; justify-content: space-between; padding: 56px 48px; }
+    .hp-work__title { font-size: 76px; }
+    .hp-preview { display: block; }
+  }
+</style>
+
+<section class="hp-sec">
+  <div class="hp-wrap hp-work">
+    <p class="hp-label">Recent work</p>
+    <ul class="hp-work__list">
+      <li data-img="https://cdn.imweb.me/thumbnail/20261212/d55c680535100.jpg">
+        <a class="hp-work__row" href="#">
+          <span class="hp-work__title">삼성닷컴 리뉴얼 · 운영</span>
+          <span class="hp-work__meta">Renewal &amp; Operation · 2022 — 2026</span>
+        </a>
+      </li>
+      <li data-img="https://cdn.imweb.me/thumbnail/20261212/208ca8823d2ea.jpg">
+        <a class="hp-work__row" href="#">
+          <span class="hp-work__title">마스턴투자운용</span>
+          <span class="hp-work__meta">Main &amp; Sub Design · 2021</span>
+        </a>
+      </li>
+      <li data-img="https://cdn.imweb.me/thumbnail/20261212/f456c2e38767b.jpg">
+        <a class="hp-work__row" href="#">
+          <span class="hp-work__title">신세계건설</span>
+          <span class="hp-work__meta">Sub Design in Figma · 2021</span>
+        </a>
+      </li>
+      <li data-img="https://cdn.imweb.me/thumbnail/20261212/f87dc614c54a2.jpg">
+        <a class="hp-work__row" href="#">
+          <span class="hp-work__title">춘천교육대학교</span>
+          <span class="hp-work__meta">Department Website · 2021</span>
+        </a>
+      </li>
+      <li data-img="https://cdn.imweb.me/thumbnail/20261212/5981290ef5e0a.jpg">
+        <a class="hp-work__row" href="#">
+          <span class="hp-work__title">경산시 GIS MAP</span>
+          <span class="hp-work__meta">Civic Platform · Web &amp; Mobile · 2020</span>
+        </a>
+      </li>
+      <div class="hp-preview" aria-hidden="true"></div>
+    </ul>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var list = document.querySelector(".hp-work__list");
+    if (!list) return;
+    var preview = list.querySelector(".hp-preview");
+
+    // 이미지를 미리 불러 둬서 처음 올릴 때 깜빡이지 않게 해요.
+    list.querySelectorAll("li[data-img]").forEach(function (li) {
+      new Image().src = li.getAttribute("data-img");
+      li.addEventListener("mouseenter", function () {
+        preview.style.backgroundImage = "url('" + li.getAttribute("data-img") + "')";
+        preview.classList.add("is-active");
+      });
+    });
+    list.addEventListener("mouseleave", function () { preview.classList.remove("is-active"); });
+    list.addEventListener("mousemove", function (e) {
+      var r = list.getBoundingClientRect();
+      preview.style.transform =
+        "translate(" + (e.clientX - r.left - 170) + "px," + (e.clientY - r.top - 128) + "px)";
+    });
+  })();
+</script>
+<!-- ===== 07-career.html ===== -->
+<!--
+  07 · hp-career (경력, 함께한 브랜드, 도구)
+  ─────────────────────────────────────────
+  이미지 없음. 03 소개의 About me 버튼이 이 섹션(id="hp-career")으로 이동해요.
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* ── 기본 (이 위젯 혼자서도 보이도록 넣은 공통 스타일) ── */
+  .hp-sec, .hp-sec * { box-sizing: border-box; margin: 0; padding: 0; }
+  .hp-sec {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: #1c1d20; background: #f5f5f5;
+    line-height: normal; word-break: keep-all; -webkit-font-smoothing: antialiased; width: 100%;
+  }
+  .hp-sec ul { list-style: none; }
+  .hp-sec a { color: inherit; text-decoration: none; }
+  .hp-sec img { display: block; max-width: none; }
+  .hp-sec h1, .hp-sec h2, .hp-sec h3 { font-size: inherit; font-weight: inherit; }
+  .hp-wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 768px) { .hp-wrap { padding: 0 80px; } }
+  .hp-label { font-size: 13px; font-weight: 600; color: #7a7a7a; }
+  .hp-sec .hp-title { font-size: 44px; font-weight: 600; letter-spacing: -0.04em; }
+  @media (min-width: 768px) { .hp-sec .hp-title { font-size: 80px; } }
+  .hp-tags { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 24px; }
+  .hp-tags__item { border: 1px solid rgba(28, 29, 32, 0.15); border-radius: 999px; padding: 10px 18px; font-size: 14px; }
+
+  /* ── 이 섹션 스타일 ── */
+  .hp-career-section { padding-bottom: 96px; }
+  .hp-career { display: flex; flex-direction: column; gap: 48px; }
+  .hp-career__head { display: flex; flex-direction: column; gap: 12px; }
+  .hp-career__body { flex: 1; }
+  .hp-career__item { display: flex; gap: 16px; padding: 20px 0; border-top: 1px solid rgba(28, 29, 32, 0.15); }
+  .hp-career__period { width: 120px; flex-shrink: 0; font-size: 16px; color: #7a7a7a; }
+  .hp-career__info { display: flex; flex-direction: column; gap: 4px; }
+  .hp-career__company { font-size: 16px; }
+  .hp-career__role { font-size: 14px; color: #7a7a7a; }
+  .hp-career__body .hp-label { margin-top: 56px; }
+
+  @media (min-width: 768px) {
+    .hp-career-section { padding-bottom: 160px; }
+    .hp-career__period { width: 150px; }
+  }
+  @media (min-width: 1024px) {
+    .hp-career { flex-direction: row; gap: 96px; }
+    .hp-career__head { width: 368px; flex-shrink: 0; }
+    .hp-career__body { max-width: 720px; }
+  }
+</style>
+
+<section class="hp-sec hp-career-section" id="hp-career">
+  <div class="hp-wrap">
+    <div class="hp-career">
+      <div class="hp-career__head">
+        <p class="hp-label">Career</p>
+        <h2 class="hp-title">걸어온 길</h2>
+      </div>
+
+      <div class="hp-career__body">
+        <ul class="hp-career__table">
+          <li class="hp-career__item">
+            <span class="hp-career__period">2024 — 2026</span>
+            <div class="hp-career__info">
+              <span class="hp-career__company">아이캔매니지먼트</span>
+              <span class="hp-career__role">과장 · 삼성닷컴 플랫폼 운영</span>
+            </div>
+          </li>
+          <li class="hp-career__item">
+            <span class="hp-career__period">2022 — 2023</span>
+            <div class="hp-career__info">
+              <span class="hp-career__company">예우</span>
+              <span class="hp-career__role">과장 · 삼성닷컴 리뉴얼 / 플랫폼 운영</span>
+            </div>
+          </li>
+          <li class="hp-career__item">
+            <span class="hp-career__period">2022</span>
+            <div class="hp-career__info">
+              <span class="hp-career__company">저스트윈</span>
+              <span class="hp-career__role">책임 · SK브로드밴드 리뉴얼 디자인</span>
+            </div>
+          </li>
+          <li class="hp-career__item">
+            <span class="hp-career__period">2022</span>
+            <div class="hp-career__info">
+              <span class="hp-career__company">엘케이아이씨티</span>
+              <span class="hp-career__role">과장 · 서울특별시교육청 시스템 UI/UX</span>
+            </div>
+          </li>
+          <li class="hp-career__item">
+            <span class="hp-career__period">2021 — 2022</span>
+            <div class="hp-career__info">
+              <span class="hp-career__company">저스트윈</span>
+              <span class="hp-career__role">책임 · 웹/모바일 UI/UX 디자인</span>
+            </div>
+          </li>
+          <li class="hp-career__item">
+            <span class="hp-career__period">2019 — 2021</span>
+            <div class="hp-career__info">
+              <span class="hp-career__company">이프커뮤니티</span>
+              <span class="hp-career__role">과장 · 공공/데이터 플랫폼 UI/UX</span>
+            </div>
+          </li>
+          <li class="hp-career__item">
+            <span class="hp-career__period">2019</span>
+            <div class="hp-career__info">
+              <span class="hp-career__company">레이랩</span>
+              <span class="hp-career__role">대리 · 포스코 내부 포탈 UI/UX</span>
+            </div>
+          </li>
+          <li class="hp-career__item">
+            <span class="hp-career__period">2014 — 2019</span>
+            <div class="hp-career__info">
+              <span class="hp-career__company">ADintro · way21 · 에스엔비플러스</span>
+              <span class="hp-career__role">웹/앱/모바일 디자인</span>
+            </div>
+          </li>
+        </ul>
+
+        <p class="hp-label">Brands I've worked with</p>
+        <ul class="hp-tags">
+          <li class="hp-tags__item">삼성닷컴</li>
+          <li class="hp-tags__item">SK브로드밴드</li>
+          <li class="hp-tags__item">서울특별시교육청</li>
+          <li class="hp-tags__item">포스코</li>
+          <li class="hp-tags__item">킨텍스</li>
+          <li class="hp-tags__item">코웨이</li>
+          <li class="hp-tags__item">신세계건설</li>
+          <li class="hp-tags__item">마스턴투자운용</li>
+          <li class="hp-tags__item">금융투자교육원</li>
+          <li class="hp-tags__item">한국임업진흥원</li>
+          <li class="hp-tags__item">경산시</li>
+          <li class="hp-tags__item">KTH</li>
+        </ul>
+
+        <p class="hp-label">Tools</p>
+        <ul class="hp-tags">
+          <li class="hp-tags__item">Figma</li>
+          <li class="hp-tags__item">Adobe XD</li>
+          <li class="hp-tags__item">Photoshop</li>
+          <li class="hp-tags__item">Illustrator</li>
+          <li class="hp-tags__item">HTML / CSS</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== 08-faq.html ===== -->
+<!--
+  08 · hp-faq (자주 묻는 질문 : 누르면 열리고 닫혀요)
+  ─────────────────────────────────────────
+  이미지 없음. 질문을 더 넣으려면 <details> 한 덩어리를 복사해서 붙여 넣어요.
+  처음부터 열려 있게 하려면 <details> 에 open 을 붙여요.
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* ── 기본 (이 위젯 혼자서도 보이도록 넣은 공통 스타일) ── */
+  .hp-sec, .hp-sec * { box-sizing: border-box; margin: 0; padding: 0; }
+  .hp-sec {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: #1c1d20; background: #f5f5f5;
+    line-height: normal; word-break: keep-all; -webkit-font-smoothing: antialiased; width: 100%;
+  }
+  .hp-sec ul { list-style: none; }
+  .hp-sec a { color: inherit; text-decoration: none; }
+  .hp-sec img { display: block; max-width: none; }
+  .hp-sec h1, .hp-sec h2, .hp-sec h3 { font-size: inherit; font-weight: inherit; }
+  .hp-wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 768px) { .hp-wrap { padding: 0 80px; } }
+  .hp-label { font-size: 13px; font-weight: 600; color: #7a7a7a; }
+  .hp-sec .hp-title { font-size: 44px; font-weight: 600; letter-spacing: -0.04em; }
+  @media (min-width: 768px) { .hp-sec .hp-title { font-size: 80px; } }
+
+  /* ── 이 섹션 스타일 ── */
+  .hp-faq-section { padding-bottom: 96px; }
+  .hp-faq-section .hp-title { margin-top: 12px; }
+  .hp-faq { max-width: 1240px; margin-top: 68px; }
+  .hp-faq__item { border-top: 1px solid rgba(28, 29, 32, 0.15); }
+  .hp-faq__item summary {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 24px;
+    padding: 28px 0; cursor: pointer; list-style: none;
+  }
+  .hp-faq__item summary::-webkit-details-marker { display: none; }
+  .hp-faq__q { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; }
+  .hp-faq__icon { font-size: 30px; transition: transform 0.3s; }
+  .hp-faq__item[open] .hp-faq__icon { transform: rotate(45deg); }
+  .hp-faq__a { max-width: 760px; padding-bottom: 28px; font-size: 16px; line-height: 1.75; color: #7a7a7a; }
+
+  @media (min-width: 768px) {
+    .hp-faq-section { padding-bottom: 160px; }
+    .hp-faq__q { font-size: 24px; }
+  }
+</style>
+
+<section class="hp-sec hp-faq-section">
+  <div class="hp-wrap">
+    <p class="hp-label">FAQ</p>
+    <h2 class="hp-title">자주 묻는 질문</h2>
+    <div class="hp-faq">
+      <details class="hp-faq__item" open>
+        <summary>
+          <span class="hp-faq__q">어떤 일을 함께할 수 있나요?</span>
+          <span class="hp-faq__icon" aria-hidden="true">+</span>
+        </summary>
+        <p class="hp-faq__a">UI/UX 디자인, 웹·모바일 UI 디자인, 플랫폼 구축·운영 디자인을 맡을 수 있어요. 신규 구축부터 리뉴얼, 운영 화면 수정과 개선까지 함께합니다.</p>
+      </details>
+      <details class="hp-faq__item">
+        <summary>
+          <span class="hp-faq__q">언제부터 함께할 수 있나요?</span>
+          <span class="hp-faq__icon" aria-hidden="true">+</span>
+        </summary>
+        <p class="hp-faq__a">즉시 투입이 가능하고, 일정은 협의할 수 있어요. 서울·경기 지역 출근이 가능합니다.</p>
+      </details>
+      <details class="hp-faq__item">
+        <summary>
+          <span class="hp-faq__q">어떤 도구로 작업하나요?</span>
+          <span class="hp-faq__icon" aria-hidden="true">+</span>
+        </summary>
+        <p class="hp-faq__a">Figma와 Adobe XD로 컴포넌트 기반 UI와 반응형 화면을 설계하고, Photoshop·Illustrator로 배너·썸네일·아이콘을 만들어요. HTML/CSS 구조를 이해하고 있어 퍼블리셔와 원활하게 협업합니다.</p>
+      </details>
+      <details class="hp-faq__item">
+        <summary>
+          <span class="hp-faq__q">보유한 자격증이 있나요?</span>
+          <span class="hp-faq__icon" aria-hidden="true">+</span>
+        </summary>
+        <p class="hp-faq__a">컴퓨터그래픽스운용기능사(2019), GTQ 포토샵 1급(2018), 컬러리스트산업기사(2017), 실기교사 디자인 교원자격증(2012)을 보유하고 있어요.</p>
+      </details>
+    </div>
+  </div>
+</section>
+<!-- ===== 09-cta.html ===== -->
+<!--
+  09 · hp-cta (Let's work together, 연락처, 서울 현재 시각)
+  ─────────────────────────────────────────
+  이미지 : 6번 profile.jpg (https://cdn.imweb.me/thumbnail/20261212/696ab98b31674.jpg) 를 이미 넣어 뒀어요.
+  이메일·전화를 바꾸려면 mailto: / tel: 뒤와 버튼 글자를 함께 고쳐요.
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* ── 기본 (이 위젯 혼자서도 보이도록 넣은 공통 스타일) ── */
+  .hp-sec, .hp-sec * { box-sizing: border-box; margin: 0; padding: 0; }
+  .hp-sec {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: #1c1d20; background: #f5f5f5;
+    line-height: normal; word-break: keep-all; -webkit-font-smoothing: antialiased; width: 100%;
+  }
+  .hp-sec ul { list-style: none; }
+  .hp-sec a { color: inherit; text-decoration: none; }
+  .hp-sec img { display: block; max-width: none; }
+  .hp-sec h1, .hp-sec h2, .hp-sec h3 { font-size: inherit; font-weight: inherit; }
+  .hp-wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 768px) { .hp-wrap { padding: 0 80px; } }
+  /* 자석 버튼 : 마우스를 대면 살짝 따라와요 */
+  .hp-sec .hp-magnet {
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    width: 140px; height: 140px; border-radius: 50%;
+    font-size: 15px; font-weight: 600; color: #f5f5f5;
+    transition: transform 0.3s ease-out;
+  }
+  .hp-magnet--dark { background: #1c1d20; }
+  .hp-magnet--accent { background: #5a5a5a; }
+  @media (min-width: 768px) { .hp-sec .hp-magnet { width: 180px; height: 180px; } }
+
+  /* ── 이 섹션 스타일 ── */
+  .hp-cta { background: #1c1d20; color: #f5f5f5; }
+  .hp-cta .hp-wrap { padding-top: 112px; padding-bottom: 32px; }
+  .hp-cta__head { display: flex; align-items: center; gap: 24px; }
+  .hp-cta__avatar {
+    width: 64px; height: 64px; flex-shrink: 0; overflow: hidden;
+    border-radius: 50%; background: #9a9a9a;
+  }
+  .hp-cta__avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .hp-cta__head h2 { font-size: 56px; font-weight: 500; line-height: 1; letter-spacing: -0.04em; }
+
+  .hp-cta__line { position: relative; height: 200px; }
+  .hp-cta__line::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 100px;
+    height: 1px; background: #f5f5f5;
+  }
+  .hp-cta__line .hp-magnet { position: absolute; right: 8%; top: 30px; }
+
+  .hp-cta__pills { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hp-pill {
+    border: 1px solid #f5f5f5; border-radius: 999px; padding: 16px 28px;
+    font-size: 15px; font-weight: 500; transition: background-color 0.2s, color 0.2s;
+  }
+  .hp-pill:hover { background: #f5f5f5; color: #1c1d20; }
+
+  .hp-cta__foot { display: flex; align-items: flex-start; justify-content: space-between; padding-top: 120px; }
+  .hp-cta__foot div { display: flex; flex-direction: column; gap: 8px; }
+  .hp-cta__foot small { font-size: 11px; }
+  .hp-clock { font-size: 14px; }
+
+  @media (min-width: 768px) {
+    .hp-cta .hp-wrap { padding-top: 180px; }
+    .hp-cta__avatar { width: 100px; height: 100px; }
+    .hp-cta__head h2 { font-size: 120px; }
+    .hp-cta__line .hp-magnet { top: 10px; }
+  }
+</style>
+
+<footer class="hp-sec hp-cta" id="hp-cta">
+  <div class="hp-wrap">
+    <div class="hp-cta__head">
+      <div class="hp-cta__avatar"><img src="https://cdn.imweb.me/thumbnail/20261212/696ab98b31674.jpg" alt=""></div>
+      <h2>Let's work<br>together</h2>
+    </div>
+
+    <div class="hp-cta__line">
+      <a class="hp-magnet hp-magnet--accent" href="mailto:lucete55@gmail.com">Get in touch</a>
+    </div>
+
+    <div class="hp-cta__pills">
+      <a class="hp-pill" href="mailto:lucete55@gmail.com">lucete55@gmail.com</a>
+      <a class="hp-pill" href="tel:01043006802">010 4300 6802</a>
+    </div>
+
+    <div class="hp-cta__foot">
+      <div>
+        <small>LOCAL TIME</small>
+        <span class="hp-clock">--:-- KST</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var el = document.querySelector(".hp-clock");
+    if (!el) return;
+    var fmt = new Intl.DateTimeFormat("en-GB", {
+      hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Seoul"
+    });
+    function update() { el.textContent = fmt.format(new Date()) + " KST"; }
+    update();
+    setInterval(update, 30000);
+  })();
+</script>
+
+<script>
+  // 자석 버튼 : .hp-magnet 이 마우스를 따라와요. (여러 위젯에 있어도 한 번만 동작)
+  (function () {
+    if (window.__hpMagnet) return;
+    window.__hpMagnet = true;
+    document.addEventListener("mousemove", function (e) {
+      var el = e.target.closest && e.target.closest(".hp-magnet");
+      document.querySelectorAll(".hp-magnet.is-pulled").forEach(function (m) {
+        if (m !== el) { m.style.transform = ""; m.classList.remove("is-pulled"); }
+      });
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      var x = e.clientX - (r.left + r.width / 2);
+      var y = e.clientY - (r.top + r.height / 2);
+      el.style.transform = "translate(" + x * 0.3 + "px," + y * 0.3 + "px)";
+      el.classList.add("is-pulled");
+    });
+  })();
+</script>
+</body></html>

@@ -1,0 +1,146 @@
+<!--
+  07 · hp-career (경력, 함께한 브랜드, 도구)
+  ─────────────────────────────────────────
+  이미지 없음. 03 소개의 About me 버튼이 이 섹션(id="hp-career")으로 이동해요.
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* ── 기본 (이 위젯 혼자서도 보이도록 넣은 공통 스타일) ── */
+  .hp-sec, .hp-sec * { box-sizing: border-box; margin: 0; padding: 0; }
+  .hp-sec {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: #1c1d20; background: #f5f5f5;
+    line-height: normal; word-break: keep-all; -webkit-font-smoothing: antialiased; width: 100%;
+  }
+  .hp-sec ul { list-style: none; }
+  .hp-sec a { color: inherit; text-decoration: none; }
+  .hp-sec img { display: block; max-width: none; }
+  .hp-sec h1, .hp-sec h2, .hp-sec h3 { font-size: inherit; font-weight: inherit; }
+  .hp-wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 768px) { .hp-wrap { padding: 0 80px; } }
+  .hp-label { font-size: 13px; font-weight: 600; color: #7a7a7a; }
+  .hp-sec .hp-title { font-size: 44px; font-weight: 600; letter-spacing: -0.04em; }
+  @media (min-width: 768px) { .hp-sec .hp-title { font-size: 80px; } }
+  .hp-tags { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 24px; }
+  .hp-tags__item { border: 1px solid rgba(28, 29, 32, 0.15); border-radius: 999px; padding: 10px 18px; font-size: 14px; }
+
+  /* ── 이 섹션 스타일 ── */
+  .hp-career-section { padding-bottom: 96px; }
+  .hp-career { display: flex; flex-direction: column; gap: 48px; }
+  .hp-career__head { display: flex; flex-direction: column; gap: 12px; }
+  .hp-career__body { flex: 1; }
+  .hp-career__item { display: flex; gap: 16px; padding: 20px 0; border-top: 1px solid rgba(28, 29, 32, 0.15); }
+  .hp-career__period { width: 120px; flex-shrink: 0; font-size: 16px; color: #7a7a7a; }
+  .hp-career__info { display: flex; flex-direction: column; gap: 4px; }
+  .hp-career__company { font-size: 16px; }
+  .hp-career__role { font-size: 14px; color: #7a7a7a; }
+  .hp-career__body .hp-label { margin-top: 56px; }
+
+  @media (min-width: 768px) {
+    .hp-career-section { padding-bottom: 160px; }
+    .hp-career__period { width: 150px; }
+  }
+  @media (min-width: 1024px) {
+    .hp-career { flex-direction: row; gap: 96px; }
+    .hp-career__head { width: 368px; flex-shrink: 0; }
+    .hp-career__body { max-width: 720px; }
+  }
+</style>
+
+<section class="hp-sec hp-career-section" id="hp-career">
+  <div class="hp-wrap">
+    <div class="hp-career">
+      <div class="hp-career__head">
+        <p class="hp-label">Career</p>
+        <h2 class="hp-title">걸어온 길</h2>
+      </div>
+
+      <div class="hp-career__body">
+        <ul class="hp-career__table">
+          <li class="hp-career__item">
+            <span class="hp-career__period">2024 — 2026</span>
+            <div class="hp-career__info">
+              <span class="hp-career__company">아이캔매니지먼트</span>
+              <span class="hp-career__role">과장 · 삼성닷컴 플랫폼 운영</span>
+            </div>
+          </li>
+          <li class="hp-career__item">
+            <span class="hp-career__period">2022 — 2023</span>
+            <div class="hp-career__info">
+              <span class="hp-career__company">예우</span>
+              <span class="hp-career__role">과장 · 삼성닷컴 리뉴얼 / 플랫폼 운영</span>
+            </div>
+          </li>
+          <li class="hp-career__item">
+            <span class="hp-career__period">2022</span>
+            <div class="hp-career__info">
+              <span class="hp-career__company">저스트윈</span>
+              <span class="hp-career__role">책임 · SK브로드밴드 리뉴얼 디자인</span>
+            </div>
+          </li>
+          <li class="hp-career__item">
+            <span class="hp-career__period">2022</span>
+            <div class="hp-career__info">
+              <span class="hp-career__company">엘케이아이씨티</span>
+              <span class="hp-career__role">과장 · 서울특별시교육청 시스템 UI/UX</span>
+            </div>
+          </li>
+          <li class="hp-career__item">
+            <span class="hp-career__period">2021 — 2022</span>
+            <div class="hp-career__info">
+              <span class="hp-career__company">저스트윈</span>
+              <span class="hp-career__role">책임 · 웹/모바일 UI/UX 디자인</span>
+            </div>
+          </li>
+          <li class="hp-career__item">
+            <span class="hp-career__period">2019 — 2021</span>
+            <div class="hp-career__info">
+              <span class="hp-career__company">이프커뮤니티</span>
+              <span class="hp-career__role">과장 · 공공/데이터 플랫폼 UI/UX</span>
+            </div>
+          </li>
+          <li class="hp-career__item">
+            <span class="hp-career__period">2019</span>
+            <div class="hp-career__info">
+              <span class="hp-career__company">레이랩</span>
+              <span class="hp-career__role">대리 · 포스코 내부 포탈 UI/UX</span>
+            </div>
+          </li>
+          <li class="hp-career__item">
+            <span class="hp-career__period">2014 — 2019</span>
+            <div class="hp-career__info">
+              <span class="hp-career__company">ADintro · way21 · 에스엔비플러스</span>
+              <span class="hp-career__role">웹/앱/모바일 디자인</span>
+            </div>
+          </li>
+        </ul>
+
+        <p class="hp-label">Brands I've worked with</p>
+        <ul class="hp-tags">
+          <li class="hp-tags__item">삼성닷컴</li>
+          <li class="hp-tags__item">SK브로드밴드</li>
+          <li class="hp-tags__item">서울특별시교육청</li>
+          <li class="hp-tags__item">포스코</li>
+          <li class="hp-tags__item">킨텍스</li>
+          <li class="hp-tags__item">코웨이</li>
+          <li class="hp-tags__item">신세계건설</li>
+          <li class="hp-tags__item">마스턴투자운용</li>
+          <li class="hp-tags__item">금융투자교육원</li>
+          <li class="hp-tags__item">한국임업진흥원</li>
+          <li class="hp-tags__item">경산시</li>
+          <li class="hp-tags__item">KTH</li>
+        </ul>
+
+        <p class="hp-label">Tools</p>
+        <ul class="hp-tags">
+          <li class="hp-tags__item">Figma</li>
+          <li class="hp-tags__item">Adobe XD</li>
+          <li class="hp-tags__item">Photoshop</li>
+          <li class="hp-tags__item">Illustrator</li>
+          <li class="hp-tags__item">HTML / CSS</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

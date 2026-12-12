@@ -1,0 +1,85 @@
+<!--
+  03 · hp-about (소개 문구와 About me 자석 버튼)
+  ─────────────────────────────────────────
+  이미지 없음. About me 버튼을 누르면 07 경력 섹션(#hp-career)으로 이동해요.
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* ── 기본 (이 위젯 혼자서도 보이도록 넣은 공통 스타일) ── */
+  .hp-sec, .hp-sec * { box-sizing: border-box; margin: 0; padding: 0; }
+  .hp-sec {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: #1c1d20; background: #f5f5f5;
+    line-height: normal; word-break: keep-all; -webkit-font-smoothing: antialiased; width: 100%;
+  }
+  .hp-sec ul { list-style: none; }
+  .hp-sec a { color: inherit; text-decoration: none; }
+  .hp-sec img { display: block; max-width: none; }
+  .hp-sec h1, .hp-sec h2, .hp-sec h3 { font-size: inherit; font-weight: inherit; }
+  .hp-wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 768px) { .hp-wrap { padding: 0 80px; } }
+  /* 자석 버튼 : 마우스를 대면 살짝 따라와요 */
+  .hp-sec .hp-magnet {
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    width: 140px; height: 140px; border-radius: 50%;
+    font-size: 15px; font-weight: 600; color: #f5f5f5;
+    transition: transform 0.3s ease-out;
+  }
+  .hp-magnet--dark { background: #1c1d20; }
+  .hp-magnet--accent { background: #5a5a5a; }
+  @media (min-width: 768px) { .hp-sec .hp-magnet { width: 180px; height: 180px; } }
+
+  /* ── 이 섹션 스타일 ── */
+  .hp-about { padding: 96px 0; }
+  .hp-about__inner { display: flex; flex-direction: column; gap: 48px; }
+  .hp-about__big { font-size: 30px; font-weight: 500; line-height: 1.35; letter-spacing: -0.02em; }
+  .hp-about__side { display: flex; flex-direction: column; gap: 40px; }
+  .hp-about__side p { font-size: 16px; line-height: 1.75; color: #7a7a7a; }
+
+  @media (min-width: 768px) {
+    .hp-about { padding: 160px 0; }
+    .hp-about__big { font-size: 44px; }
+  }
+  @media (min-width: 1024px) {
+    .hp-about__inner { flex-direction: row; gap: 96px; }
+    .hp-about__big { width: 760px; flex-shrink: 0; }
+    .hp-about__side { width: 420px; }
+  }
+</style>
+
+<section class="hp-sec hp-about">
+  <div class="hp-wrap">
+    <div class="hp-about__inner">
+      <p class="hp-about__big">
+        문제의 맥락을 빠르게 읽는 눈을 바탕으로 기획과 사용성의 균형을 화면으로 풀어내는 UI·UX 디자이너 신해나 입니다:)
+      </p>
+      <div class="hp-about__side">
+        <p>
+          보기 좋은 디자인만큼 쓰기 좋은 디자인을 중요하게 생각하며, 서비스를 이용하는 순간부터 운영하는 과정까지 함께 고민하여 디자인합니다.
+        </p>
+        <a class="hp-magnet hp-magnet--dark" href="#hp-career">About me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // 자석 버튼 : .hp-magnet 이 마우스를 따라와요. (여러 위젯에 있어도 한 번만 동작)
+  (function () {
+    if (window.__hpMagnet) return;
+    window.__hpMagnet = true;
+    document.addEventListener("mousemove", function (e) {
+      var el = e.target.closest && e.target.closest(".hp-magnet");
+      document.querySelectorAll(".hp-magnet.is-pulled").forEach(function (m) {
+        if (m !== el) { m.style.transform = ""; m.classList.remove("is-pulled"); }
+      });
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      var x = e.clientX - (r.left + r.width / 2);
+      var y = e.clientY - (r.top + r.height / 2);
+      el.style.transform = "translate(" + x * 0.3 + "px," + y * 0.3 + "px)";
+      el.classList.add("is-pulled");
+    });
+  })();
+</script>

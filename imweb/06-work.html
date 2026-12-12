@@ -1,0 +1,117 @@
+<!--
+  06 · hp-work (작업물 목록 : 줄에 마우스를 올리면 미리보기 이미지가 커서를 따라와요)
+  ─────────────────────────────────────────
+  각 줄의 data-img 에 아임웹에 올린 이미지 주소를 이미 넣어 뒀어요.
+    4번 삼성닷컴       https://cdn.imweb.me/thumbnail/20261212/d55c680535100.jpg
+    3번 마스턴투자운용 https://cdn.imweb.me/thumbnail/20261212/208ca8823d2ea.jpg
+    5번 신세계건설     https://cdn.imweb.me/thumbnail/20261212/f456c2e38767b.jpg
+    7번 춘천교육대학교 https://cdn.imweb.me/thumbnail/20261212/f87dc614c54a2.jpg
+    8번 경산시 GIS MAP https://cdn.imweb.me/thumbnail/20261212/5981290ef5e0a.jpg
+  상세 페이지가 생기면 href="#" 을 그 페이지 주소로 바꾸면 돼요.
+  미리보기는 마우스가 있는 PC 화면(가로 768px 이상)에서만 보여요.
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* ── 기본 (이 위젯 혼자서도 보이도록 넣은 공통 스타일) ── */
+  .hp-sec, .hp-sec * { box-sizing: border-box; margin: 0; padding: 0; }
+  .hp-sec {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: #1c1d20; background: #f5f5f5;
+    line-height: normal; word-break: keep-all; -webkit-font-smoothing: antialiased; width: 100%;
+  }
+  .hp-sec ul { list-style: none; }
+  .hp-sec a { color: inherit; text-decoration: none; }
+  .hp-sec img { display: block; max-width: none; }
+  .hp-sec h1, .hp-sec h2, .hp-sec h3 { font-size: inherit; font-weight: inherit; }
+  .hp-wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 768px) { .hp-wrap { padding: 0 80px; } }
+  .hp-label { font-size: 13px; font-weight: 600; color: #7a7a7a; }
+
+  /* ── 이 섹션 스타일 ── */
+  .hp-work { display: flex; flex-direction: column; gap: 32px; padding-bottom: 96px; }
+  .hp-work__list { position: relative; }
+  .hp-work__row {
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 32px 8px; border-top: 1px solid rgba(28, 29, 32, 0.15);
+  }
+  .hp-work__title { font-size: 40px; font-weight: 500; letter-spacing: -0.04em; }
+  .hp-work__meta { font-size: 15px; color: #7a7a7a; }
+  .hp-preview {
+    display: none; position: absolute; left: 0; top: 0;
+    width: 340px; height: 255px; border-radius: 8px; overflow: hidden;
+    background: #bdbdbd center / cover no-repeat;
+    pointer-events: none; opacity: 0; scale: 0.75;
+    transition: opacity 0.3s, scale 0.3s;
+  }
+  .hp-preview.is-active { opacity: 1; scale: 1; }
+
+  @media (min-width: 768px) {
+    .hp-work { padding-bottom: 160px; }
+    .hp-work__row { flex-direction: row; align-items: center; justify-content: space-between; padding: 56px 48px; }
+    .hp-work__title { font-size: 76px; }
+    .hp-preview { display: block; }
+  }
+</style>
+
+<section class="hp-sec">
+  <div class="hp-wrap hp-work">
+    <p class="hp-label">Recent work</p>
+    <ul class="hp-work__list">
+      <li data-img="https://cdn.imweb.me/thumbnail/20261212/d55c680535100.jpg">
+        <a class="hp-work__row" href="#">
+          <span class="hp-work__title">삼성닷컴 리뉴얼 · 운영</span>
+          <span class="hp-work__meta">Renewal &amp; Operation · 2022 — 2026</span>
+        </a>
+      </li>
+      <li data-img="https://cdn.imweb.me/thumbnail/20261212/208ca8823d2ea.jpg">
+        <a class="hp-work__row" href="#">
+          <span class="hp-work__title">마스턴투자운용</span>
+          <span class="hp-work__meta">Main &amp; Sub Design · 2021</span>
+        </a>
+      </li>
+      <li data-img="https://cdn.imweb.me/thumbnail/20261212/f456c2e38767b.jpg">
+        <a class="hp-work__row" href="#">
+          <span class="hp-work__title">신세계건설</span>
+          <span class="hp-work__meta">Sub Design in Figma · 2021</span>
+        </a>
+      </li>
+      <li data-img="https://cdn.imweb.me/thumbnail/20261212/f87dc614c54a2.jpg">
+        <a class="hp-work__row" href="#">
+          <span class="hp-work__title">춘천교육대학교</span>
+          <span class="hp-work__meta">Department Website · 2021</span>
+        </a>
+      </li>
+      <li data-img="https://cdn.imweb.me/thumbnail/20261212/5981290ef5e0a.jpg">
+        <a class="hp-work__row" href="#">
+          <span class="hp-work__title">경산시 GIS MAP</span>
+          <span class="hp-work__meta">Civic Platform · Web &amp; Mobile · 2020</span>
+        </a>
+      </li>
+      <div class="hp-preview" aria-hidden="true"></div>
+    </ul>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var list = document.querySelector(".hp-work__list");
+    if (!list) return;
+    var preview = list.querySelector(".hp-preview");
+
+    // 이미지를 미리 불러 둬서 처음 올릴 때 깜빡이지 않게 해요.
+    list.querySelectorAll("li[data-img]").forEach(function (li) {
+      new Image().src = li.getAttribute("data-img");
+      li.addEventListener("mouseenter", function () {
+        preview.style.backgroundImage = "url('" + li.getAttribute("data-img") + "')";
+        preview.classList.add("is-active");
+      });
+    });
+    list.addEventListener("mouseleave", function () { preview.classList.remove("is-active"); });
+    list.addEventListener("mousemove", function (e) {
+      var r = list.getBoundingClientRect();
+      preview.style.transform =
+        "translate(" + (e.clientX - r.left - 170) + "px," + (e.clientY - r.top - 128) + "px)";
+    });
+  })();
+</script>

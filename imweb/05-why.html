@@ -1,0 +1,74 @@
+<!--
+  05 · hp-why (Why me 카드 4개 : 마우스를 올리면 검게 뒤집혀요)
+  ─────────────────────────────────────────
+  이미지 없음.
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* ── 기본 (이 위젯 혼자서도 보이도록 넣은 공통 스타일) ── */
+  .hp-sec, .hp-sec * { box-sizing: border-box; margin: 0; padding: 0; }
+  .hp-sec {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: #1c1d20; background: #f5f5f5;
+    line-height: normal; word-break: keep-all; -webkit-font-smoothing: antialiased; width: 100%;
+  }
+  .hp-sec ul { list-style: none; }
+  .hp-sec a { color: inherit; text-decoration: none; }
+  .hp-sec img { display: block; max-width: none; }
+  .hp-sec h1, .hp-sec h2, .hp-sec h3 { font-size: inherit; font-weight: inherit; }
+  .hp-wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 768px) { .hp-wrap { padding: 0 80px; } }
+  .hp-label { font-size: 13px; font-weight: 600; color: #7a7a7a; }
+  .hp-sec .hp-title { font-size: 44px; font-weight: 600; letter-spacing: -0.04em; }
+  @media (min-width: 768px) { .hp-sec .hp-title { font-size: 80px; } }
+
+  /* ── 이 섹션 스타일 ── */
+  .hp-why-section { padding: 96px 0; }
+  .hp-why-section .hp-title { margin-top: 12px; }
+  .hp-why { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 68px; }
+  .hp-why__item {
+    display: flex; flex-direction: column; gap: 10px;
+    min-height: 260px; padding: 28px; border-radius: 16px;
+    background: #ffffff;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  .hp-why__num { font-size: 13px; font-weight: 600; color: #7a7a7a; transition: color 0.3s; }
+  .hp-why__item h3 { margin-top: auto; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+  .hp-why__item p { font-size: 15px; line-height: 1.6; }
+  .hp-why__item:hover { background: #1c1d20; color: #f5f5f5; }
+  .hp-why__item:hover .hp-why__num { color: rgba(245, 245, 245, 0.6); }
+
+  @media (min-width: 640px) { .hp-why { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 768px) { .hp-why-section { padding: 160px 0; } }
+  @media (min-width: 1024px) { .hp-why { grid-template-columns: repeat(4, 1fr); } }
+</style>
+
+<section class="hp-sec hp-why-section">
+  <div class="hp-wrap">
+    <p class="hp-label">Why me?</p>
+    <h2 class="hp-title">제가 기여할 수 있는 것</h2>
+    <ul class="hp-why">
+      <li class="hp-why__item">
+        <span class="hp-why__num">01</span>
+        <h3>대형 플랫폼 운영</h3>
+        <p>삼성닷컴 플랫폼 운영으로 운영 페이지, 콘텐츠 화면, 개선 요청에 빠르게 대응해 왔습니다.</p>
+      </li>
+      <li class="hp-why__item">
+        <span class="hp-why__num">02</span>
+        <h3>구축·리뉴얼 실무</h3>
+        <p>삼성닷컴 리뉴얼, SK브로드밴드, 교육청·공공 플랫폼 등 다양한 웹 구축과 리뉴얼을 수행했습니다.</p>
+      </li>
+      <li class="hp-why__item">
+        <span class="hp-why__num">03</span>
+        <h3>컴포넌트 기반 UI</h3>
+        <p>Figma와 Adobe XD로 웹·모바일 화면을 설계하고, 기존 컴포넌트와 가이드에 맞춰 운영합니다.</p>
+      </li>
+      <li class="hp-why__item">
+        <span class="hp-why__num">04</span>
+        <h3>협업과 운영 대응력</h3>
+        <p>기획자, 퍼블리셔, 클라이언트와 소통하며 구현 가능성과 사용자 경험을 함께 고려합니다.</p>
+      </li>
+    </ul>
+  </div>
+</section>

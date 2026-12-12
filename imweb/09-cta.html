@@ -1,0 +1,128 @@
+<!--
+  09 · hp-cta (Let's work together, 연락처, 서울 현재 시각)
+  ─────────────────────────────────────────
+  이미지 : 6번 profile.jpg (https://cdn.imweb.me/thumbnail/20261212/696ab98b31674.jpg) 를 이미 넣어 뒀어요.
+  이메일·전화를 바꾸려면 mailto: / tel: 뒤와 버튼 글자를 함께 고쳐요.
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* ── 기본 (이 위젯 혼자서도 보이도록 넣은 공통 스타일) ── */
+  .hp-sec, .hp-sec * { box-sizing: border-box; margin: 0; padding: 0; }
+  .hp-sec {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+      "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: #1c1d20; background: #f5f5f5;
+    line-height: normal; word-break: keep-all; -webkit-font-smoothing: antialiased; width: 100%;
+  }
+  .hp-sec ul { list-style: none; }
+  .hp-sec a { color: inherit; text-decoration: none; }
+  .hp-sec img { display: block; max-width: none; }
+  .hp-sec h1, .hp-sec h2, .hp-sec h3 { font-size: inherit; font-weight: inherit; }
+  .hp-wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 20px; }
+  @media (min-width: 768px) { .hp-wrap { padding: 0 80px; } }
+  /* 자석 버튼 : 마우스를 대면 살짝 따라와요 */
+  .hp-sec .hp-magnet {
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    width: 140px; height: 140px; border-radius: 50%;
+    font-size: 15px; font-weight: 600; color: #f5f5f5;
+    transition: transform 0.3s ease-out;
+  }
+  .hp-magnet--dark { background: #1c1d20; }
+  .hp-magnet--accent { background: #5a5a5a; }
+  @media (min-width: 768px) { .hp-sec .hp-magnet { width: 180px; height: 180px; } }
+
+  /* ── 이 섹션 스타일 ── */
+  .hp-cta { background: #1c1d20; color: #f5f5f5; }
+  .hp-cta .hp-wrap { padding-top: 112px; padding-bottom: 32px; }
+  .hp-cta__head { display: flex; align-items: center; gap: 24px; }
+  .hp-cta__avatar {
+    width: 64px; height: 64px; flex-shrink: 0; overflow: hidden;
+    border-radius: 50%; background: #9a9a9a;
+  }
+  .hp-cta__avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .hp-cta__head h2 { font-size: 56px; font-weight: 500; line-height: 1; letter-spacing: -0.04em; }
+
+  .hp-cta__line { position: relative; height: 200px; }
+  .hp-cta__line::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 100px;
+    height: 1px; background: #f5f5f5;
+  }
+  .hp-cta__line .hp-magnet { position: absolute; right: 8%; top: 30px; }
+
+  .hp-cta__pills { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hp-pill {
+    border: 1px solid #f5f5f5; border-radius: 999px; padding: 16px 28px;
+    font-size: 15px; font-weight: 500; transition: background-color 0.2s, color 0.2s;
+  }
+  .hp-pill:hover { background: #f5f5f5; color: #1c1d20; }
+
+  .hp-cta__foot { display: flex; align-items: flex-start; justify-content: space-between; padding-top: 120px; }
+  .hp-cta__foot div { display: flex; flex-direction: column; gap: 8px; }
+  .hp-cta__foot small { font-size: 11px; }
+  .hp-clock { font-size: 14px; }
+
+  @media (min-width: 768px) {
+    .hp-cta .hp-wrap { padding-top: 180px; }
+    .hp-cta__avatar { width: 100px; height: 100px; }
+    .hp-cta__head h2 { font-size: 120px; }
+    .hp-cta__line .hp-magnet { top: 10px; }
+  }
+</style>
+
+<footer class="hp-sec hp-cta" id="hp-cta">
+  <div class="hp-wrap">
+    <div class="hp-cta__head">
+      <div class="hp-cta__avatar"><img src="https://cdn.imweb.me/thumbnail/20261212/696ab98b31674.jpg" alt=""></div>
+      <h2>Let's work<br>together</h2>
+    </div>
+
+    <div class="hp-cta__line">
+      <a class="hp-magnet hp-magnet--accent" href="mailto:lucete55@gmail.com">Get in touch</a>
+    </div>
+
+    <div class="hp-cta__pills">
+      <a class="hp-pill" href="mailto:lucete55@gmail.com">lucete55@gmail.com</a>
+      <a class="hp-pill" href="tel:01043006802">010 4300 6802</a>
+    </div>
+
+    <div class="hp-cta__foot">
+      <div>
+        <small>LOCAL TIME</small>
+        <span class="hp-clock">--:-- KST</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var el = document.querySelector(".hp-clock");
+    if (!el) return;
+    var fmt = new Intl.DateTimeFormat("en-GB", {
+      hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Seoul"
+    });
+    function update() { el.textContent = fmt.format(new Date()) + " KST"; }
+    update();
+    setInterval(update, 30000);
+  })();
+</script>
+
+<script>
+  // 자석 버튼 : .hp-magnet 이 마우스를 따라와요. (여러 위젯에 있어도 한 번만 동작)
+  (function () {
+    if (window.__hpMagnet) return;
+    window.__hpMagnet = true;
+    document.addEventListener("mousemove", function (e) {
+      var el = e.target.closest && e.target.closest(".hp-magnet");
+      document.querySelectorAll(".hp-magnet.is-pulled").forEach(function (m) {
+        if (m !== el) { m.style.transform = ""; m.classList.remove("is-pulled"); }
+      });
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      var x = e.clientX - (r.left + r.width / 2);
+      var y = e.clientY - (r.top + r.height / 2);
+      el.style.transform = "translate(" + x * 0.3 + "px," + y * 0.3 + "px)";
+      el.classList.add("is-pulled");
+    });
+  })();
+</script>
