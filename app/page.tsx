@@ -16,9 +16,11 @@ const introWords = ["안녕하세요", "Hello", "Bonjour", "Hola", "こんにち
 
 const name = "Shin Hae Na";
 const photo = "/hanpf/profile.jpg"; // 아래 "Let's work together" 옆 동그라미 사진
-// 첫 화면 가운데 아치 이미지 : Samsung Product Finder 메인 그래픽 (PDF 2쪽)
-const heroImage = "/hanpf/hero-samsung-finder.jpg";
-const heroImageAlt = "Samsung Product Finder UI 개선 프로젝트 메인 그래픽";
+// 첫 화면 가운데 아치 이미지 : 피그마 「pf 12」 사진을 아치 비율로 자른 것
+const heroImage = "/hanpf/hero-photo.jpg";
+const heroImageAlt = "휴대폰 화면을 보며 디자인을 고민하는 모습";
+// 첫 화면 아치 뒤 배경 이미지 : 피그마 「pf_01」
+const heroBg = "/hanpf/hero-bg.jpg";
 const location = ["Based in", "Seoul · Gyeonggi"];
 const role = ["UI/UX Designer", "& Web Platform"];
 
@@ -166,7 +168,11 @@ export default function Home() {
       <Intro words={introWords} />
 
       {/* 블록 2 · hp-hero */}
-      <section className="hp-hero relative h-[680px] overflow-hidden bg-hero md:h-[900px]">
+      <section className="hp-hero relative h-[680px] overflow-hidden bg-[#26272b] md:h-[900px]">
+        {/* 배경 : 피그마 「pf_01」 디자이너 책상 사진 (흐림 3px · 투명도 80%) */}
+        <div className="hp-hero__bg absolute inset-0 opacity-80 blur-[3px]" aria-hidden="true">
+          <Image src={heroBg} alt="" fill sizes="100vw" className="object-cover" />
+        </div>
         <div className="hp-hero__photo absolute bottom-0 left-1/2 h-[calc(100%-110px)] w-[min(640px,80vw)] -translate-x-1/2 overflow-hidden rounded-t-[320px] bg-foreground">
           <Image
             src={heroImage}
@@ -174,7 +180,7 @@ export default function Home() {
             fill
             priority
             sizes="(min-width: 800px) 640px, 80vw"
-            className="object-cover"
+            className="object-cover opacity-[0.81]"
           />
         </div>
 
