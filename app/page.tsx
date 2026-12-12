@@ -21,6 +21,8 @@ const heroImage = "/hanpf/hero-photo.jpg";
 const heroImageAlt = "휴대폰 화면을 보며 디자인을 고민하는 모습";
 // 첫 화면 아치 뒤 배경 이미지 : 피그마 「pf_01」
 const heroBg = "/hanpf/hero-bg.jpg";
+// 왼쪽 위 로고 : 피그마 「logo_haena/white」 (원본 360 × 91)
+const logo = "/hanpf/logo-haena-white.svg";
 const location = ["Based in", "Seoul · Gyeonggi"];
 const role = ["UI/UX Designer", "& Web Platform"];
 
@@ -58,12 +60,6 @@ const whyItems = [
 
 // 작업물 : 「HAENA_PF.pdf」에 있는 프로젝트예요. img는 PDF에서 잘라 낸 이미지예요.
 const works: Work[] = [
-  {
-    title: "Samsung Product Finder",
-    meta: "UI/UX 개선 · Personal Work · 2026",
-    href: "#",
-    img: "/hanpf/work-samsung-finder.jpg",
-  },
   {
     title: "삼성닷컴 리뉴얼 · 운영",
     meta: "Renewal & Operation · 2022 — 2026",
@@ -169,6 +165,14 @@ export default function Home() {
         <div className="hp-hero__bg absolute inset-0 opacity-80 blur-[3px]" aria-hidden="true">
           <Image src={heroBg} alt="" fill sizes="100vw" className="object-cover" />
         </div>
+
+        {/* 로고 : PC 높이 30px, 모바일 24px (가로는 비율대로) */}
+        <header className="hp-header absolute left-5 top-6 z-10 md:left-20 md:top-10">
+          <a href="#hanpf" aria-label="HAENA 처음으로">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={logo} alt="HAENA" width={360} height={91} className="block h-6 w-auto md:h-[30px]" />
+          </a>
+        </header>
         <div className="hp-hero__photo absolute bottom-0 left-1/2 h-[calc(100%-110px)] w-[min(640px,80vw)] -translate-x-1/2 overflow-hidden rounded-t-[320px] bg-foreground">
           <Image
             src={heroImage}
