@@ -8,11 +8,14 @@ export default function Magnet({
   label,
   tone,
   className = "",
+  onClick,
 }: {
   href: string;
   label: string;
   tone: "dark" | "accent";
   className?: string;
+  // 넘겨주면 링크로 이동하지 않고 이 일을 해요.
+  onClick?: () => void;
 }) {
   const ref = useRef<HTMLAnchorElement>(null);
 
@@ -35,6 +38,14 @@ export default function Magnet({
       href={href}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
+      onClick={
+        onClick
+          ? (e) => {
+              e.preventDefault();
+              onClick();
+            }
+          : undefined
+      }
       className={`hp-magnet flex size-[140px] shrink-0 items-center justify-center rounded-full text-[15px] font-semibold text-background transition-transform duration-300 ease-out md:size-[180px] ${
         tone === "dark" ? "bg-foreground" : "bg-accent"
       } ${className}`}

@@ -2,24 +2,41 @@
 // 클래스 이름(hp-hero, hp-about …)은 피그마 레이어 이름과 같아요.
 // 내용은 「신해나 프로필.docx」와 「HAENA_PF.pdf」에서 가져왔어요.
 // 아래 목록(배열)만 고쳐도 화면이 바뀌어요. [ 대괄호 ]가 남은 곳은 아직 채워야 하는 칸이에요.
-import Image from "next/image";
+import ContactCta from "./_components/hanpf/ContactCta";
 import LocalClock from "./_components/hanpf/LocalClock";
 import Magnet from "./_components/hanpf/Magnet";
+import ScrollIntro from "./_components/hanpf/ScrollIntro";
 import StatCount from "./_components/hanpf/StatCount";
 import WorkList, { type Work } from "./_components/hanpf/WorkList";
 
 /* ───────── 내용 (여기를 고쳐요) ───────── */
 
-const name = "Shin Hae Na";
-// 첫 화면 가운데 아치 이미지 : 피그마 「pf 12」 사진을 아치 비율로 자른 것
+// 첫 화면에서 마지막에 남는 이름
+const nameFirst = "Shin";
+const nameLast = "Haena";
+// 맨 처음 화면을 꽉 채우는 큰 글자
+const bigName = "HAENA";
+// 첫 화면 아치 이미지 : 피그마 「pf 12」 사진을 아치 비율로 자른 것
 const heroImage = "/hanpf/hero-photo.jpg";
 const heroImageAlt = "휴대폰 화면을 보며 디자인을 고민하는 모습";
 // 첫 화면 아치 뒤 배경 이미지 : 피그마 「pf_01」
 const heroBg = "/hanpf/hero-bg.jpg";
 // 왼쪽 위 로고 : 피그마 「logo_haena/white」 (원본 360 × 91)
 const logo = "/hanpf/logo-haena-white.svg";
-const location = ["Based in", "Seoul · Gyeonggi"];
-const role = ["UI/UX Designer", "& Web Platform"];
+// 위쪽 메뉴 줄
+const menu = [
+  { label: "About", href: "#hp-about" },
+  { label: "Works", href: "#hp-work" },
+  { label: "Career", href: "#hp-career" },
+  { label: "Contact", href: "#hp-cta" },
+];
+// 맨 처음 화면 글자 (가정: 예시 문구예요. 원하는 말로 바꿔도 돼요)
+const introSideLines = ["Clear context.", "Calm interface."];
+const introTagline = ["문제의 맥락을 빠르게 읽고", "기획과 사용성의 균형을", "화면으로 풀어냅니다."];
+// 스크롤하면 나오는 단어들 (가정: 예시 단어예요)
+const sentence1 = ["Design", "Shapes", "Experience"];
+const sentence2 = ["Experience", "Defines", "Interface"];
+const scatterWords = ["Design", "Shapes", "Experience", "Defines", "Interface", "Usability", "Context", "Balance"];
 
 const aboutBig =
   "문제의 맥락을 빠르게 읽는 눈을 바탕으로 기획과 사용성의 균형을 화면으로 풀어냅니다.";
@@ -53,31 +70,31 @@ const whyItems = [
   },
 ];
 
-// 작업물 : 「HAENA_PF.pdf」에 있는 프로젝트예요. img는 PDF에서 잘라 낸 이미지예요.
+// 작업물 : img는 마우스를 올리면 뜨는 미리보기예요. 지금은 더미 이미지(work-dummy-*.svg)예요.
 const works: Work[] = [
   {
     title: "Project Name 01",
     meta: "Main & Sub Design · 2021",
     href: "#",
-    img: "/hanpf/work-mastern.jpg",
+    img: "/hanpf/work-dummy-01.svg",
   },
   {
     title: "Project Name 02",
     meta: "Sub Design in Figma · 2021",
     href: "#",
-    img: "/hanpf/work-shinsegae.jpg",
+    img: "/hanpf/work-dummy-02.svg",
   },
   {
     title: "Project Name 03",
     meta: "Department Website · 2021",
     href: "#",
-    img: "/hanpf/work-chuncheon.jpg",
+    img: "/hanpf/work-dummy-03.svg",
   },
   {
     title: "Project Name 04",
     meta: "Civic Platform · Web & Mobile · 2020",
     href: "#",
-    img: "/hanpf/work-gyeongsan.jpg",
+    img: "/hanpf/work-dummy-04.svg",
   },
 ];
 
@@ -128,6 +145,8 @@ const faqs = [
 // 실제 메일·번호는 페이지 코드에도 남지 않도록 넣지 않았어요.
 const contactNotice = "개인정보 가리기";
 const contactDummies = ["hello@example.com", "010 0000 0000"];
+// Get in touch 버튼이나 연락처 칸을 누르면 잠깐 뜨는 안내 문구
+const contactMessage = "연락처는 요청 시 제공";
 
 /* ───────── 화면 ───────── */
 
@@ -139,62 +158,25 @@ export default function Home() {
   return (
     <main id="hanpf" className="flex-1 overflow-x-clip">
 
-      {/* 블록 2 · hp-hero */}
-      <section className="hp-hero relative h-[680px] overflow-hidden bg-[#26272b] md:h-[900px]">
-        {/* 배경 : 피그마 「pf_01」 디자이너 책상 사진 (흐림 3px · 투명도 80%) */}
-        <div className="hp-hero__bg absolute inset-0 opacity-80 blur-[3px]" aria-hidden="true">
-          <Image src={heroBg} alt="" fill sizes="100vw" className="object-cover" />
-        </div>
-
-        {/* 로고 : PC 높이 30px, 모바일 24px (가로는 비율대로) */}
-        <header className="hp-header absolute left-5 top-6 z-10 md:left-20 md:top-10">
-          <a href="#hanpf" aria-label="HAENA 처음으로">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={logo} alt="HAENA" width={360} height={91} className="block h-6 w-auto md:h-[30px]" />
-          </a>
-        </header>
-        <div className="hp-hero__photo absolute bottom-0 left-1/2 h-[calc(100%-110px)] w-[min(640px,80vw)] -translate-x-1/2 overflow-hidden rounded-t-[320px] bg-foreground">
-          <Image
-            src={heroImage}
-            alt={heroImageAlt}
-            fill
-            priority
-            sizes="(min-width: 800px) 640px, 80vw"
-            className="object-cover opacity-[0.81]"
-          />
-        </div>
-
-        <div className="hp-hero__loc absolute left-0 top-[200px] flex items-center gap-6 rounded-r-full bg-foreground py-[22px] pl-5 pr-[22px] text-[17px] leading-[1.3] text-background md:top-[330px] md:pl-20">
-          <p>
-            {location[0]}
-            <br />
-            {location[1]}
-          </p>
-          <span className="hp-hero__globe flex size-[52px] items-center justify-center rounded-full bg-hero text-[22px]">
-            <span className="inline-block animate-spin-slow">✳</span>
-          </span>
-        </div>
-
-        <p className="hp-hero__role absolute right-5 top-[120px] text-right text-[20px] leading-[1.3] text-background md:left-[76.4%] md:right-auto md:top-[330px] md:text-left md:text-[30px]">
-          {role[0]}
-          <br />
-          {role[1]}
-        </p>
-
-        <h1 className="absolute bottom-[30px] left-0 overflow-hidden md:bottom-auto md:top-[546px]">
-          <span className="sr-only">{name}</span>
-          <span
-            aria-hidden="true"
-            className="hp-marquee__track flex w-max animate-marquee whitespace-nowrap text-[120px] font-semibold leading-none tracking-[-0.04em] text-background md:text-[260px]"
-          >
-            <span className="pr-[0.25em]">{name} —</span>
-            <span className="pr-[0.25em]">{name} —</span>
-          </span>
-        </h1>
-      </section>
+      {/* 블록 1·2 · 스크롤 인트로 → 첫 화면 (A안) */}
+      <ScrollIntro
+        bigName={bigName}
+        logo={logo}
+        menu={menu}
+        sideLines={introSideLines}
+        tagline={introTagline}
+        sentence1={sentence1}
+        sentence2={sentence2}
+        scatterWords={scatterWords}
+        first={nameFirst}
+        last={nameLast}
+        heroBg={heroBg}
+        heroImage={heroImage}
+        heroImageAlt={heroImageAlt}
+      />
 
       {/* 블록 3 · hp-about */}
-      <section className={`hp-about ${wrap} py-24 md:py-40`}>
+      <section id="hp-about" className={`hp-about ${wrap} py-24 md:py-40`}>
         <div className="flex flex-col gap-12 lg:flex-row lg:gap-24">
           <p className="hp-about__big text-[30px] font-medium leading-[1.35] tracking-[-0.02em] md:text-[44px] lg:w-[760px] lg:shrink-0">
             {aboutBig}
@@ -244,7 +226,7 @@ export default function Home() {
       </section>
 
       {/* 블록 6 · hp-work */}
-      <section className={`hp-work ${wrap} flex flex-col gap-8 pb-24 md:pb-40`}>
+      <section id="hp-work" className={`hp-work ${wrap} flex flex-col gap-8 pb-24 md:pb-40`}>
         <p className={`hp-label ${label}`}>Recent work</p>
         <WorkList items={works} />
       </section>
@@ -321,32 +303,7 @@ export default function Home() {
             </h2>
           </div>
 
-          <div className="hp-cta__line relative h-[200px]">
-            <div className="absolute inset-x-0 top-[100px] h-px bg-background" />
-            <Magnet
-              href="#hp-cta"
-              label="Get in touch"
-              tone="accent"
-              className="absolute right-[8%] top-[30px] md:top-[10px]"
-            />
-          </div>
-
-          {/* 버튼 → 글자 → 블러 → 「개인정보 가리기」 순서로 겹쳐 있어요. */}
-          <div className="hp-cta__pills flex flex-wrap gap-3">
-            {contactDummies.map((v) => (
-              <span
-                key={v}
-                className="hp-pill relative overflow-hidden rounded-full border border-background px-7 py-4 text-[15px] font-medium"
-              >
-                <span aria-hidden="true" className="hp-pill__text inline-block select-none blur-[6px]">
-                  {v}
-                </span>
-                <span className="hp-pill__notice absolute inset-0 flex items-center justify-center text-[14px] font-semibold">
-                  {contactNotice}
-                </span>
-              </span>
-            ))}
-          </div>
+          <ContactCta dummies={contactDummies} notice={contactNotice} message={contactMessage} />
 
           <div className="hp-cta__foot flex items-start justify-between pt-[120px]">
             <div className="flex flex-col gap-2">
