@@ -23,7 +23,7 @@ export default function WorkList({ items }: { items: Work[] }) {
     const rect = list.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-    preview.style.transform = `translate(${x - 170}px, ${y - 128}px)`;
+    preview.style.transform = `translate(${x - 170}px, ${y - 100}px)`;
   }
 
   const current = active === null ? null : items[active];
@@ -52,7 +52,7 @@ export default function WorkList({ items }: { items: Work[] }) {
       <div
         ref={previewRef}
         aria-hidden="true"
-        className={`hp-preview pointer-events-none absolute left-0 top-0 hidden h-[255px] w-[340px] overflow-hidden rounded-[8px] bg-placeholder transition-[opacity,scale] duration-300 md:block ${
+        className={`hp-preview pointer-events-none absolute left-0 top-0 hidden h-[200px] w-[340px] overflow-hidden rounded-[8px] bg-placeholder transition-[opacity,scale] duration-300 md:block ${
           current ? "scale-100 opacity-100" : "scale-75 opacity-0"
         }`}
         style={

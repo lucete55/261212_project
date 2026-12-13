@@ -3,7 +3,6 @@
 // 내용은 「신해나 프로필.docx」와 「HAENA_PF.pdf」에서 가져왔어요.
 // 아래 목록(배열)만 고쳐도 화면이 바뀌어요. [ 대괄호 ]가 남은 곳은 아직 채워야 하는 칸이에요.
 import Image from "next/image";
-import Intro from "./_components/hanpf/Intro";
 import LocalClock from "./_components/hanpf/LocalClock";
 import Magnet from "./_components/hanpf/Magnet";
 import StatCount from "./_components/hanpf/StatCount";
@@ -11,11 +10,7 @@ import WorkList, { type Work } from "./_components/hanpf/WorkList";
 
 /* ───────── 내용 (여기를 고쳐요) ───────── */
 
-// 블록 1 : 처음에 바뀌며 나오는 인사말 (가정: 피그마에는 '안녕하세요'만 있어서 나머지는 예시예요)
-const introWords = ["안녕하세요", "Hello", "Bonjour", "Hola", "こんにちは", "안녕하세요"];
-
 const name = "Shin Hae Na";
-const photo = "/hanpf/profile.jpg"; // 아래 "Let's work together" 옆 동그라미 사진
 // 첫 화면 가운데 아치 이미지 : 피그마 「pf 12」 사진을 아치 비율로 자른 것
 const heroImage = "/hanpf/hero-photo.jpg";
 const heroImageAlt = "휴대폰 화면을 보며 디자인을 고민하는 모습";
@@ -27,7 +22,7 @@ const location = ["Based in", "Seoul · Gyeonggi"];
 const role = ["UI/UX Designer", "& Web Platform"];
 
 const aboutBig =
-  "문제의 맥락을 빠르게 읽는 눈을 바탕으로 기획과 사용성의 균형을 화면으로 풀어내는 UI·UX 디자이너 신해나 입니다:)";
+  "문제의 맥락을 빠르게 읽는 눈을 바탕으로 기획과 사용성의 균형을 화면으로 풀어냅니다.";
 const aboutSide =
   "보기 좋은 디자인만큼 쓰기 좋은 디자인을 중요하게 생각하며, 서비스를 이용하는 순간부터 운영하는 과정까지 함께 고민하여 디자인합니다.";
 
@@ -61,31 +56,25 @@ const whyItems = [
 // 작업물 : 「HAENA_PF.pdf」에 있는 프로젝트예요. img는 PDF에서 잘라 낸 이미지예요.
 const works: Work[] = [
   {
-    title: "삼성닷컴 리뉴얼 · 운영",
-    meta: "Renewal & Operation · 2022 — 2026",
-    href: "#",
-    img: "/hanpf/work-samsung-dotcom.jpg",
-  },
-  {
-    title: "마스턴투자운용",
+    title: "Project Name 01",
     meta: "Main & Sub Design · 2021",
     href: "#",
     img: "/hanpf/work-mastern.jpg",
   },
   {
-    title: "신세계건설",
+    title: "Project Name 02",
     meta: "Sub Design in Figma · 2021",
     href: "#",
     img: "/hanpf/work-shinsegae.jpg",
   },
   {
-    title: "춘천교육대학교",
+    title: "Project Name 03",
     meta: "Department Website · 2021",
     href: "#",
     img: "/hanpf/work-chuncheon.jpg",
   },
   {
-    title: "경산시 GIS MAP",
+    title: "Project Name 04",
     meta: "Civic Platform · Web & Mobile · 2020",
     href: "#",
     img: "/hanpf/work-gyeongsan.jpg",
@@ -94,28 +83,28 @@ const works: Work[] = [
 
 const careerTitle = "걸어온 길";
 const careers = [
-  { period: "2024 — 2026", company: "아이캔매니지먼트", role: "과장 · 삼성닷컴 플랫폼 운영" },
-  { period: "2022 — 2023", company: "예우", role: "과장 · 삼성닷컴 리뉴얼 / 플랫폼 운영" },
-  { period: "2022", company: "저스트윈", role: "책임 · SK브로드밴드 리뉴얼 디자인" },
-  { period: "2022", company: "엘케이아이씨티", role: "과장 · 서울특별시교육청 시스템 UI/UX" },
-  { period: "2021 — 2022", company: "저스트윈", role: "책임 · 웹/모바일 UI/UX 디자인" },
-  { period: "2019 — 2021", company: "이프커뮤니티", role: "과장 · 공공/데이터 플랫폼 UI/UX" },
-  { period: "2019", company: "레이랩", role: "대리 · 포스코 내부 포탈 UI/UX" },
-  { period: "2014 — 2019", company: "ADintro · way21 · 에스엔비플러스", role: "웹/앱/모바일 디자인" },
+  { period: "2024 — 2026", company: "Workplace A", role: "Project Name" },
+  { period: "2022 — 2023", company: "Workplace B", role: "Project Name" },
+  { period: "2022", company: "Workplace C", role: "Project Name" },
+  { period: "2022", company: "Workplace D", role: "Project Name" },
+  { period: "2021 — 2022", company: "Workplace E", role: "Project Name" },
+  { period: "2019 — 2021", company: "Workplace F", role: "Project Name" },
+  { period: "2019", company: "Workplace G", role: "Project Name" },
+  { period: "2014 — 2019", company: "Workplace H", role: "Project Name" },
 ];
 const brands = [
-  "삼성닷컴",
-  "SK브로드밴드",
-  "서울특별시교육청",
-  "포스코",
-  "킨텍스",
-  "코웨이",
-  "신세계건설",
-  "마스턴투자운용",
-  "금융투자교육원",
-  "한국임업진흥원",
-  "경산시",
-  "KTH",
+  "Brand A",
+  "Brand B",
+  "Brand C",
+  "Brand D",
+  "Brand E",
+  "Brand F",
+  "Brand G",
+  "Brand H",
+  "Brand I",
+  "Brand J",
+  "Brand K",
+  "Brand L",
 ];
 const tools = ["Figma", "Adobe XD", "Photoshop", "Illustrator", "HTML / CSS"];
 
@@ -133,22 +122,14 @@ const faqs = [
     q: "어떤 도구로 작업하나요?",
     a: "Figma와 Adobe XD로 컴포넌트 기반 UI와 반응형 화면을 설계하고, Photoshop·Illustrator로 배너·썸네일·아이콘을 만들어요. HTML/CSS 구조를 이해하고 있어 퍼블리셔와 원활하게 협업합니다.",
   },
-  {
-    q: "보유한 자격증이 있나요?",
-    a: "컴퓨터그래픽스운용기능사(2019), GTQ 포토샵 1급(2018), 컬러리스트산업기사(2017), 실기교사 디자인 교원자격증(2012)을 보유하고 있어요.",
-  },
 ];
 
-// 연락처 : 누르면 메일 쓰기·전화 걸기로 바로 연결돼요.
-const email = "lucete55@gmail.com";
-const phone = "010 4300 6802";
+// 연락처 : 개인정보를 가리려고 예시 글자를 흐리게(블러) 보여 줘요.
+// 실제 메일·번호는 페이지 코드에도 남지 않도록 넣지 않았어요.
+const contactNotice = "개인정보 가리기";
+const contactDummies = ["hello@example.com", "010 0000 0000"];
 
 /* ───────── 화면 ───────── */
-
-// [ 대괄호 ]가 남은 칸(아직 안 채운 연락처)은 링크가 걸리지 않게 해요.
-const isFilled = (v: string) => !v.startsWith("[");
-const mailHref = isFilled(email) ? `mailto:${email}` : "#hp-cta";
-const telHref = isFilled(phone) ? `tel:${phone.replace(/\s/g, "")}` : "#hp-cta";
 
 const label = "text-[13px] font-semibold text-soft";
 const title = "text-[44px] font-semibold tracking-[-0.04em] md:text-[80px]";
@@ -157,7 +138,6 @@ const wrap = "mx-auto w-full max-w-[1440px] px-5 md:px-20";
 export default function Home() {
   return (
     <main id="hanpf" className="flex-1 overflow-x-clip">
-      <Intro words={introWords} />
 
       {/* 블록 2 · hp-hero */}
       <section className="hp-hero relative h-[680px] overflow-hidden bg-[#26272b] md:h-[900px]">
@@ -334,9 +314,6 @@ export default function Home() {
       <footer id="hp-cta" className="hp-cta bg-foreground text-background">
         <div className={`${wrap} pb-8 pt-28 md:pt-[180px]`}>
           <div className="hp-cta__head flex items-center gap-6">
-            <div className="hp-cta__avatar relative size-16 shrink-0 overflow-hidden rounded-full bg-hero md:size-[100px]">
-              <Image src={photo} alt="" fill sizes="100px" className="object-cover object-top" />
-            </div>
             <h2 className="text-[56px] font-medium leading-none tracking-[-0.04em] md:text-[120px]">
               Let&apos;s work
               <br />
@@ -347,26 +324,28 @@ export default function Home() {
           <div className="hp-cta__line relative h-[200px]">
             <div className="absolute inset-x-0 top-[100px] h-px bg-background" />
             <Magnet
-              href={mailHref}
+              href="#hp-cta"
               label="Get in touch"
               tone="accent"
               className="absolute right-[8%] top-[30px] md:top-[10px]"
             />
           </div>
 
+          {/* 버튼 → 글자 → 블러 → 「개인정보 가리기」 순서로 겹쳐 있어요. */}
           <div className="hp-cta__pills flex flex-wrap gap-3">
-            <a
-              href={mailHref}
-              className="hp-pill rounded-full border border-background px-7 py-4 text-[15px] font-medium transition-colors hover:bg-background hover:text-foreground"
-            >
-              {email}
-            </a>
-            <a
-              href={telHref}
-              className="hp-pill rounded-full border border-background px-7 py-4 text-[15px] font-medium transition-colors hover:bg-background hover:text-foreground"
-            >
-              {phone}
-            </a>
+            {contactDummies.map((v) => (
+              <span
+                key={v}
+                className="hp-pill relative overflow-hidden rounded-full border border-background px-7 py-4 text-[15px] font-medium"
+              >
+                <span aria-hidden="true" className="hp-pill__text inline-block select-none blur-[6px]">
+                  {v}
+                </span>
+                <span className="hp-pill__notice absolute inset-0 flex items-center justify-center text-[14px] font-semibold">
+                  {contactNotice}
+                </span>
+              </span>
+            ))}
           </div>
 
           <div className="hp-cta__foot flex items-start justify-between pt-[120px]">
