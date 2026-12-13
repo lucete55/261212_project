@@ -31,7 +31,7 @@ const menu = [
   { label: "Contact", href: "#hp-cta" },
 ];
 // 맨 처음 화면 글자 (가정: 예시 문구예요. 원하는 말로 바꿔도 돼요)
-const introSideLines = ["Clear context.", "Calm interface."];
+const introSideLines = ["UI/UX Designer", "Untangling context into calm UI"];
 const introTagline = ["문제의 맥락을 빠르게 읽고", "기획과 사용성의 균형을", "화면으로 풀어냅니다."];
 // 스크롤하면 나오는 단어들 (가정: 예시 단어예요)
 const sentence1 = ["Design", "Shapes", "Experience"];
@@ -39,8 +39,6 @@ const sentence2 = ["Experience", "Defines", "Interface"];
 const scatterWords = ["Design", "Shapes", "Experience", "Defines", "Interface", "Usability", "Context", "Balance"];
 
 const aboutBig =
-  "문제의 맥락을 빠르게 읽는 눈을 바탕으로 기획과 사용성의 균형을 화면으로 풀어냅니다.";
-const aboutSide =
   "보기 좋은 디자인만큼 쓰기 좋은 디자인을 중요하게 생각하며, 서비스를 이용하는 순간부터 운영하는 과정까지 함께 고민하여 디자인합니다.";
 
 // 숫자 (가정: 경력 연수는 회사별 근무 기간을 더해 약 9년 10개월이라 9+로 적었어요)
@@ -176,13 +174,12 @@ export default function Home() {
       />
 
       {/* 블록 3 · hp-about */}
-      <section id="hp-about" className={`hp-about ${wrap} py-24 md:py-40`}>
-        <div className="flex flex-col gap-12 lg:flex-row lg:gap-24">
+      <section id="hp-about" className={`hp-about ${wrap} py-16 md:py-24`}>
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-24">
           <p className="hp-about__big text-[30px] font-medium leading-[1.35] tracking-[-0.02em] md:text-[44px] lg:w-[760px] lg:shrink-0">
             {aboutBig}
           </p>
-          <div className="hp-about__side flex flex-col gap-10 lg:w-[420px]">
-            <p className="text-[16px] leading-[1.75] text-soft">{aboutSide}</p>
+          <div className="hp-about__side lg:w-[420px]">
             <Magnet href="#hp-career" label="About me" tone="dark" />
           </div>
         </div>
